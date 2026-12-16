@@ -1,5 +1,7 @@
-/** CLI handler contract. Reversible editing commands will live in application. */
-export abstract class CliCommand {
+import type { Command } from '../../api/Command.js';
+
+/** Common syntax formatting for built-in handlers. */
+export abstract class CliCommand implements Command {
   public constructor(
     private readonly commandName: string,
     private readonly syntax: readonly string[],

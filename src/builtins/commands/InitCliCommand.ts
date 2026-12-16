@@ -1,9 +1,11 @@
-import type { EditorSession } from '../application/EditorSession.js';
+import type { Editor } from '../../api/Editor.js';
 import { CliCommand } from './CliCommand.js';
 
 export class InitCliCommand extends CliCommand {
-  public constructor(private readonly session: EditorSession) {
-    super('init', ['init [w] [h]'], '新建画布，默认 800×600。');
+  public static readonly commandName = 'init';
+
+  public constructor(private readonly session: Editor) {
+    super(InitCliCommand.commandName, ['init [w] [h]'], '新建画布，默认 800×600。');
   }
   public override execute(args: readonly string[]): readonly string[] {
     if (args.length > 2) throw new Error('usage: init [w] [h]');

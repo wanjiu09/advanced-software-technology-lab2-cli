@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { CommandInterpreter } from '../src/cli/CommandInterpreter.js';
 import { CommandRegistry } from '../src/cli/CommandRegistry.js';
 import { CommandTokenizer } from '../src/cli/CommandTokenizer.js';
-import { HelpCommand } from '../src/cli/HelpCommand.js';
+import { HelpCommand } from '../src/builtins/commands/HelpCommand.js';
 import { RecordingCommand } from './support/RecordingCommand.js';
 
 test('dispatches parsed tokens to the registered command without changing the arguments', async () => {

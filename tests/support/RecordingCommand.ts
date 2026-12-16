@@ -1,4 +1,4 @@
-import { CliCommand } from '../../src/cli/CliCommand.js';
+import { CliCommand } from '../../src/builtins/commands/CliCommand.js';
 
 export class RecordingCommand extends CliCommand {
   private readonly calls: (readonly string[])[] = [];

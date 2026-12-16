@@ -1,10 +1,11 @@
-import type { EditorSession } from '../application/EditorSession.js';
+import type { Editor, Presentation } from '../../api/Editor.js';
 import { CliCommand } from './CliCommand.js';
-import { ShapePresenter } from './ShapePresenter.js';
 
 export class ShowCliCommand extends CliCommand {
-  public constructor(private readonly session: EditorSession, private readonly presenter = new ShapePresenter()) {
-    super('show', ['show <id>'], '显示属性明细和父容器。');
+  public static readonly commandName = 'show';
+
+  public constructor(private readonly session: Editor, private readonly presenter: Presentation) {
+    super(ShowCliCommand.commandName, ['show <id>'], '显示属性明细和父容器。');
   }
   public override execute(args: readonly string[]): readonly string[] {
     const [id] = args;

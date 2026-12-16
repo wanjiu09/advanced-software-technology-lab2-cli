@@ -1,25 +1,34 @@
-import type { CliCommand } from './CliCommand.js';
+import type { Command, CommandCatalog } from '../api/Command.js';
 
-export class CommandRegistry {
-  private readonly commands = new Map<string, CliCommand>();
+export class CommandRegistry implements CommandCatalog {
+  private readonly commands = new Map<string, Command>();
 
-  public register(command: CliCommand): void {
+  public register(command: Command): void {
     if (this.commands.has(command.name)) {
       throw new Error(`command already registered: ${command.name}`);
     }
     this.commands.set(command.name, command);
   }
 
+  public names(): readonly string[] {
+    return [...this.commands.keys()];
+  }
+
   public async execute(name: string, args: readonly string[]): Promise<readonly string[]> {
-    // The only command-name dispatch point. Revisit registration for future extensions.
     const command = this.commands.get(name);
-    if (command === undefined) {
-      throw new Error(`unknown command: ${name}`);
-    }
-    return command.execute(args);
+    if (command === undefined) throw new Error(`unknown command: ${name}`);
+    return this.lines(await command.execute(args), name, 'output');
   }
 
   public helpLines(): readonly string[] {
-    return [...this.commands.values()].flatMap((command) => command.helpLines());
+    return [...this.commands.values()].flatMap(command =>
+      this.lines(command.helpLines(), command.name, 'help'));
+  }
+
+  private lines(result: unknown, name: string, section: string): readonly string[] {
+    if (!Array.isArray(result) || result.some(line => typeof line !== 'string')) {
+      throw new Error(`invalid command ${section}: ${name}`);
+    }
+    return result;
   }
 }
