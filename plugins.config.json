@@ -1,3 +1,19 @@
 {
-  "plugins": []
+  "plugins": [
+    {
+      "module": "./dist/plugins/command-stats"
+    },
+    {
+      "module": "./dist/plugins/command-dir"
+    },
+    {
+      "module": "./dist/plugins/shape-box"
+    },
+    {
+      "module": "./dist/plugins/tree-star"
+    },
+    {
+      "module": "./dist/plugins/tree-box"
+    }
+  ]
 }
