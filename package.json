@@ -1,8 +1,8 @@
 {
-  "name": "lab1-svg-editor",
+  "name": "lab2-svg-editor",
   "version": "0.1.0",
   "private": true,
-  "description": "An object-oriented SVG command-line editor for Lab1",
+  "description": "An object-oriented SVG command-line editor for Lab 2",
   "type": "module",
   "engines": {
     "node": ">=20.20.0"
