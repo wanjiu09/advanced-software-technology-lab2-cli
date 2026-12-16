@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Circle } from '../src/domain/Circle.js';
+import { Circle } from '../src/builtins/shapes/Circle.js';
 import { Group } from '../src/domain/Group.js';
-import { Rect } from '../src/domain/Rect.js';
+import { Rect } from '../src/builtins/shapes/Rect.js';
 import type { Shape } from '../src/domain/Shape.js';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
-import { Text } from '../src/domain/Text.js';
+import { Text } from '../src/builtins/shapes/Text.js';
 
 test('new documents use an unaddressed svg root and the required default canvas', () => {
   const document = new SvgDocument();

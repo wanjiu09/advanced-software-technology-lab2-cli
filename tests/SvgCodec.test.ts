@@ -1,9 +1,10 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SvgCodec } from '../src/infrastructure/SvgCodec.js';
 import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
-const codec = new SvgCodec();
+const codec = new SvgCodec(new ShapeFactory(new BuiltinShapes().providers()));
 const wrap = (content: string, attributes = 'width="400" height="300"') => `<svg xmlns="http://www.w3.org/2000/svg" ${attributes}>${content}</svg>`;
 
 test('all six types, nested order, styles and Chinese text round-trip as a document', () => {
@@ -27,7 +28,7 @@ test('missing IDs reserve all explicit future IDs and warnings follow document o
 });
 
 test('XML escaping preserves special characters, control whitespace, emoji and empty text', () => {
-  const document = new SvgDocument(); const factory = new ShapeFactory();
+  const document = new SvgDocument(); const factory = new ShapeFactory(new BuiltinShapes().providers());
   document.add(factory.create('text', 't&"<>', { text: '开始 😀 \u0085 &<>"\'\r\n\t' }));
   document.add(factory.create('text', 'empty', { text: '' }));
   document.add(factory.create('rect', 'r', { fill: 'a\tb\nc\r&"<>' }));
@@ -80,7 +81,7 @@ test('transforms that cannot preserve appearance are rejected rather than silent
 
 test('invalid XML output characters fail before serialization', () => {
   const document = new SvgDocument();
-  document.add(new ShapeFactory().create('text', 't', { text: 'bad\u0000text' }));
+  document.add(new ShapeFactory(new BuiltinShapes().providers()).create('text', 't', { text: 'bad\u0000text' }));
   assert.throws(() => codec.encode(document), /invalid XML character/);
 });
 

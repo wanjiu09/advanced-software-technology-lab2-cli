@@ -1,3 +1,5 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
+import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -9,7 +11,7 @@ import { SvgCodec } from '../src/infrastructure/SvgCodec.js';
 
 const entry = fileURLToPath(new URL('../src/bootstrap/main.js', import.meta.url));
 function replay(lines: readonly string[]): string {
-  const result = spawnSync(process.execPath, [entry], { input: lines.join('\n'), encoding: 'utf8', timeout: 10000 });
+  const result = spawnSync(process.execPath, [entry, '--no-plugins'], { input: lines.join('\n'), encoding: 'utf8', timeout: 10000 });
   assert.equal(result.error, undefined); assert.equal(result.status, 0); assert.equal(result.stderr, '');
   return result.stdout;
 }
@@ -26,7 +28,7 @@ test('actual CLI reads external SVG, prints assigned IDs, saves quoted paths and
     assert.equal(result.match(/error:/g)?.length, 1);
     assert.match(result, /text="开始 & 结束"/);
     assert.match(result, /\(3 elements\)/);
-    assert.equal(new SvgCodec().decode(await readFile(output, 'utf8')).document.size, 3);
+    assert.equal(new SvgCodec(new ShapeFactory(new BuiltinShapes().providers())).decode(await readFile(output, 'utf8')).document.size, 3);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
@@ -41,9 +43,9 @@ test('actual CLI failed read/write preserve redo and default destination', async
       `save ${JSON.stringify(dir)}`, 'redo', 'save', 'show r']);
     assert.match(result, /error: invalid SVG:/); assert.match(result, /error: cannot write file:/);
     assert.equal(result.match(/rect#r moved to \(6,8\)/g)?.length, 3, 'initial move and two successful redos');
-    const restored = new SvgCodec().decode(await readFile(output, 'utf8')).document;
+    const restored = new SvgCodec(new ShapeFactory(new BuiltinShapes().providers())).decode(await readFile(output, 'utf8')).document;
     assert.equal(restored.find('r').attributes.x, '6'); assert.equal(restored.find('r').attributes.y, '8');
-    assert.equal(new SvgCodec().decode(await readFile(input, 'utf8')).document.find('r').attributes.x, '1');
+    assert.equal(new SvgCodec(new ShapeFactory(new BuiltinShapes().providers())).decode(await readFile(input, 'utf8')).document.find('r').attributes.x, '1');
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 

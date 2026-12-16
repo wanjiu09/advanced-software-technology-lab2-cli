@@ -1,8 +1,9 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 
-const factory = new ShapeFactory();
+const factory = new ShapeFactory(new BuiltinShapes().providers());
 const examples: readonly {
   type: string;
   attributes: Readonly<Record<string, string>>;

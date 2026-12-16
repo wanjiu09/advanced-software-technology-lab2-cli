@@ -1,9 +1,10 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
 import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 
-const factory = new ShapeFactory();
+const factory = new ShapeFactory(new BuiltinShapes().providers());
 
 test('memento restores dimensions, attributes, text, sibling order and parent links', () => {
   const document = new SvgDocument(400, 300);

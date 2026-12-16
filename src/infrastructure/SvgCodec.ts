@@ -2,14 +2,14 @@ import { DOMParser, onWarningStopParsing } from '@xmldom/xmldom';
 import type { Element } from '@xmldom/xmldom';
 import { Geometry } from '../domain/Geometry.js';
 import type { Shape } from '../domain/Shape.js';
-import { ShapeFactory } from '../domain/ShapeFactory.js';
+import type { ShapeFactory } from '../domain/ShapeFactory.js';
 import { SvgDocument } from '../domain/SvgDocument.js';
 import { SvgTransform } from './SvgTransform.js';
 import { SvgPresentation } from './SvgPresentation.js';
 
 export class SvgCodec {
   private readonly namespace = 'http://www.w3.org/2000/svg';
-  public constructor(private readonly factory = new ShapeFactory()) {}
+  public constructor(private readonly factory: ShapeFactory) {}
 
   public decode(source: string): Readonly<{ document: SvgDocument; warnings: readonly string[] }> {
     try {
@@ -87,6 +87,7 @@ export class SvgCodec {
         }
         const presentation = inherited.inherit(shape.attributes);
         for (const child of children) shape.appendChild(build(child, transform, presentation));
+        shape.validateStructure();
         transform.apply(shape, presentation);
         return shape;
       };
@@ -104,7 +105,8 @@ export class SvgCodec {
 
   public encode(document: SvgDocument): string {
     const render = (shape: Shape, indent: string): string => {
-      const attributes = Object.entries(shape.attributes).map(([name, value]) => `${name}="${this.escape(value, true)}"`).join(' ');
+      const metadata = shape.kind === shape.tagName ? {} : { 'data-kind': shape.kind };
+      const attributes = Object.entries({ ...shape.attributes, ...metadata }).map(([name, value]) => `${name}="${this.escape(value, true)}"`).join(' ');
       const open = `${indent}<${shape.tagName} ${attributes}`;
       if (shape.text !== undefined) return `${open}>${this.escape(shape.text)}</${shape.tagName}>`;
       if (shape.children.length === 0) return `${open}/>`;

@@ -8,7 +8,7 @@ export class BackCommand extends EditCommand {
   protected override apply(document: SvgDocument): void {
     const shape = document.find(this.id);
     new HierarchyEditor(document).back(this.id);
-    this.result = `${shape.tagName}#${shape.id} moved to back`;
-    this.reversedResult = `${shape.tagName}#${shape.id} order restored`;
+    this.result = `${shape.kind}#${shape.id} moved to back`;
+    this.reversedResult = `${shape.kind}#${shape.id} order restored`;
   }
 }

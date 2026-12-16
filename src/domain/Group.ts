@@ -40,8 +40,10 @@ export class Group extends Shape {
     }
   }
 
+  protected emptyCopy(): Group { return new Group(this.id); }
+
   public override copy(): Group {
-    const copy = this.copyStylesTo(new Group(this.id));
+    const copy = this.copyStylesTo(this.emptyCopy());
     for (const child of this.children) {
       copy.appendChild(child.copy());
     }

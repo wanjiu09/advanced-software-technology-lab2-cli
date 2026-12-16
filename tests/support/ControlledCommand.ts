@@ -1,6 +1,6 @@
-import type { Command } from '../../src/application/commands/Command.js';
+import type { UndoableCommand } from '../../src/application/commands/UndoableCommand.js';
 
-export class ControlledCommand implements Command {
+export class ControlledCommand implements UndoableCommand {
   private readonly failures = new Set<string>();
   private readonly events: string[] = [];
   public constructor(private readonly name: string) {}

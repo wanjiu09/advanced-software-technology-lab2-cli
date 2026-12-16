@@ -1,3 +1,5 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
+import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EditorSession } from '../src/application/EditorSession.js';
@@ -6,7 +8,7 @@ import { FailingEditCommand } from './support/FailingEditCommand.js';
 const noDocument = { message: "no document. use 'init' or 'read' first" };
 
 test('document-dependent application operations require initialization', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   for (const action of [() => session.canvas(), () => session.tree(), () => session.show('r'),
     () => session.create('rect', 'r', ['0', '0', '1', '1'])]) {
     assert.throws(action, noDocument);
@@ -14,7 +16,7 @@ test('document-dependent application operations require initialization', () => {
 });
 
 test('init defaults, single width, replacement and failed init preserve correct session state', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   assert.deepEqual(session.canvas(), { width: 800, height: 600 });
   session.create('g', 'existing', []);
@@ -27,7 +29,7 @@ test('init defaults, single width, replacement and failed init preserve correct 
 });
 
 test('canvas query and valid resize preserve shapes while invalid resize is atomic', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   session.create('g', 'g', []);
   session.canvas('400.5', '300.25');
@@ -41,7 +43,7 @@ test('canvas query and valid resize preserve shapes while invalid resize is atom
 });
 
 test('create command executes, undoes and redoes a complete nested subtree', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   session.create('g', 'scene', []);
   session.create('rect', 'first', ['0', '0', '10', '20'], 'scene');
@@ -66,7 +68,7 @@ test('create command executes, undoes and redoes a complete nested subtree', () 
 });
 
 test('failed edits roll back partial geometry, canvas and tree mutations', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   session.create('rect', 'r', ['1', '2', '3', '4']);
   const before = session.tree();
@@ -78,7 +80,7 @@ test('failed edits roll back partial geometry, canvas and tree mutations', () =>
 });
 
 test('command snapshots cannot be applied to a newly initialized document', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   const command = session.prepareCreate('g', 'g', []);
   command.execute();
@@ -89,7 +91,7 @@ test('command snapshots cannot be applied to a newly initialized document', () =
 });
 
 test('failed creations preserve the full tree and report assignment-specific errors', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   session.create('rect', 'r', ['1', '2', '3', '4']);
   const before = session.tree();
@@ -107,7 +109,7 @@ test('failed creations preserve the full tree and report assignment-specific err
 });
 
 test('query projections are deeply frozen and remain independent of later edits', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   session.create('g', 'g', []);
   const before = session.tree();
@@ -121,7 +123,7 @@ test('query projections are deeply frozen and remain independent of later edits'
 });
 
 test('creation schema requires all positional arguments and rejects extras for every type', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   session.initialize();
   const samples = [
     ['rect', ['0', '0', '1', '2']], ['circle', ['0', '0', '1']],

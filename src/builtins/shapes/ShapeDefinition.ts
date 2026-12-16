@@ -1,12 +1,16 @@
-import type { Shape } from './Shape.js';
+import type { ShapeProvider } from '../../api/ShapeProvider.js';
+import type { Shape } from '../../domain/Shape.js';
 
-/** Construction metadata belongs beside the sole type registry, not in CLI branches. */
-export class ShapeDefinition {
+/** Default provider for shapes created by assigning their positional attributes. */
+export class ShapeDefinition implements ShapeProvider {
   public constructor(
+    public readonly name: string,
     private readonly creator: (id: string) => Shape,
     private readonly required: readonly string[],
     private readonly optional?: string,
   ) {}
+
+  public read(id: string): Shape { return this.creator(id); }
 
   public create(id: string, attributes: Readonly<Record<string, string>>): Shape {
     const shape = this.creator(id);

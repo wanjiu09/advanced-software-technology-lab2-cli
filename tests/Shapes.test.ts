@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Circle } from '../src/domain/Circle.js';
-import { Ellipse } from '../src/domain/Ellipse.js';
+import { Circle } from '../src/builtins/shapes/Circle.js';
+import { Ellipse } from '../src/builtins/shapes/Ellipse.js';
 import { Group } from '../src/domain/Group.js';
-import { Line } from '../src/domain/Line.js';
-import { Rect } from '../src/domain/Rect.js';
+import { Line } from '../src/builtins/shapes/Line.js';
+import { Rect } from '../src/builtins/shapes/Rect.js';
 import type { Shape } from '../src/domain/Shape.js';
-import { Text } from '../src/domain/Text.js';
+import { Text } from '../src/builtins/shapes/Text.js';
 
 const examples: readonly {
   make: () => Shape;

@@ -4,10 +4,10 @@ import { constants } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import type { SvgStorage, SvgReadResult } from '../application/ports/SvgStorage.js';
 import type { SvgDocument } from '../domain/SvgDocument.js';
-import { SvgCodec } from './SvgCodec.js';
+import type { SvgCodec } from './SvgCodec.js';
 
 export class SvgFileStorage implements SvgStorage {
-  public constructor(private readonly codec = new SvgCodec()) {}
+  public constructor(private readonly codec: SvgCodec) {}
 
   public async read(path: string): Promise<SvgReadResult> {
     let content: string;

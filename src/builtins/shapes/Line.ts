@@ -1,5 +1,5 @@
-import { GeometricShape } from './GeometricShape.js';
-import { Geometry } from './Geometry.js';
+import { GeometricShape } from '../../domain/GeometricShape.js';
+import { Geometry } from '../../domain/Geometry.js';
 
 export class Line extends GeometricShape {
   public constructor(id: string, x1 = 0, y1 = 0, x2 = 0, y2 = 0) {

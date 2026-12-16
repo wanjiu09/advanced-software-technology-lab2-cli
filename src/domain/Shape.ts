@@ -17,6 +17,14 @@ export abstract class Shape extends TreeNode {
     return this.identifier;
   }
 
+  /** Logical kind can differ from the physical SVG tag for plugin-defined shapes. */
+  public get kind(): string { return this.tagName; }
+
+  /** Called after all child elements have been attached, including during SVG import. */
+  public validateStructure(): void {}
+
+  public assertUngroupable(): void {}
+
   public get attributes(): Readonly<Record<string, string>> {
     return Object.freeze({
       id: this.id,

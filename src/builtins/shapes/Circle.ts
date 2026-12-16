@@ -1,5 +1,5 @@
-import { GeometricShape } from './GeometricShape.js';
-import { Geometry } from './Geometry.js';
+import { GeometricShape } from '../../domain/GeometricShape.js';
+import { Geometry } from '../../domain/Geometry.js';
 
 export class Circle extends GeometricShape {
   public constructor(id: string, cx = 0, cy = 0, r = 0) {

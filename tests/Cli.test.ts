@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const entry = fileURLToPath(new URL('../src/bootstrap/main.js', import.meta.url));
 
 test('CLI starts with the required greeting and prompt and exits cleanly at EOF', () => {
-  const result = spawnSync(process.execPath, [entry], { input: '', encoding: 'utf8', timeout: 5000 });
+  const result = spawnSync(process.execPath, [entry, '--no-plugins'], { input: '', encoding: 'utf8', timeout: 5000 });
   assert.equal(result.error, undefined);
   assert.equal(result.status, 0);
   assert.equal(result.stderr, '');
@@ -14,7 +14,7 @@ test('CLI starts with the required greeting and prompt and exits cleanly at EOF'
 });
 
 test('help includes all assignment commands and creation signatures, without advertising box', () => {
-  const result = spawnSync(process.execPath, [entry], { input: 'help\n', encoding: 'utf8', timeout: 5000 });
+  const result = spawnSync(process.execPath, [entry, '--no-plugins'], { input: 'help\n', encoding: 'utf8', timeout: 5000 });
   assert.equal(result.status, 0);
   assert.equal(result.stderr, '');
   for (const command of [
@@ -31,7 +31,7 @@ test('help includes all assignment commands and creation signatures, without adv
 });
 
 test('multiple failed commands are followed by a successful help, including a final line without newline', () => {
-  const result = spawnSync(process.execPath, [entry], {
+  const result = spawnSync(process.execPath, [entry, '--no-plugins'], {
     input: 'create text title 20 40 "unfinished\nwarp\nhelp extra\nmove r1 1 1\nhelp',
     encoding: 'utf8',
     timeout: 5000,
@@ -48,7 +48,7 @@ test('multiple failed commands are followed by a successful help, including a fi
 });
 
 test('blank lines and commented scripts work with CRLF line endings', () => {
-  const result = spawnSync(process.execPath, [entry], {
+  const result = spawnSync(process.execPath, [entry, '--no-plugins'], {
     input: '\r\n# 示例脚本\r\n  # comment\r\nhelp\r\n',
     encoding: 'utf8',
     timeout: 5000,

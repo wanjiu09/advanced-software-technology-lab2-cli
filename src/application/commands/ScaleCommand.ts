@@ -8,8 +8,9 @@ export class ScaleCommand extends EditCommand {
 
   protected override apply(document: SvgDocument): void {
     const shape = document.find(this.id);
+    shape.parent?.assertIndependentChild(shape);
     shape.scale(this.factor);
-    this.result = `${shape.tagName}#${shape.id} scaled by ${this.factor}`;
-    this.reversedResult = `${shape.tagName}#${shape.id} scale restored`;
+    this.result = `${shape.kind}#${shape.id} scaled by ${this.factor}`;
+    this.reversedResult = `${shape.kind}#${shape.id} scale restored`;
   }
 }

@@ -1,10 +1,12 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
+import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EditorSession } from '../src/application/EditorSession.js';
 import { FailingEditCommand } from './support/FailingEditCommand.js';
 
 function scene(): EditorSession {
-  const session = new EditorSession(); session.initialize();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers())); session.initialize();
   session.create('g', 'scene', []); session.create('g', 'node', [], 'scene');
   session.create('rect', 'r', ['10', '20', '100', '50', 'red'], 'node');
   session.create('text', 't', ['20', '40', '开始'], 'node');
@@ -13,7 +15,7 @@ function scene(): EditorSession {
 }
 
 test('all new application operations require a document', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   for (const action of [() => session.move('r', '1', '2'), () => session.scale('r', '2'),
     () => session.set('r', 'fill', 'blue'), () => session.delete('r'), () => session.undo(), () => session.redo()]) {
     assert.throws(action, { message: "no document. use 'init' or 'read' first" });
@@ -71,7 +73,7 @@ test('delete group removes and restores every descendant, parent and sibling ord
 });
 
 test('successful branch edit clears redo, and undoing creation permits reuse of its ID', () => {
-  const session = new EditorSession(); session.initialize();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers())); session.initialize();
   session.create('rect', 'r', ['1', '2', '3', '4']); session.undo();
   session.create('circle', 'r', ['3', '4', '5']);
   assert.equal(session.show('r').tagName, 'circle');

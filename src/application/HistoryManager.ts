@@ -1,12 +1,12 @@
-import type { Command } from './commands/Command.js';
+import type { UndoableCommand } from './commands/UndoableCommand.js';
 
 /** Only successful commands move stacks; failed edits never discard a redo branch. */
 export class HistoryManager {
-  private readonly undoStack: Command[] = [];
-  private readonly redoStack: Command[] = [];
+  private readonly undoStack: UndoableCommand[] = [];
+  private readonly redoStack: UndoableCommand[] = [];
   private blocked = false;
 
-  public execute(command: Command): string {
+  public execute(command: UndoableCommand): string {
     command.execute();
     this.undoStack.push(command);
     this.redoStack.length = 0;

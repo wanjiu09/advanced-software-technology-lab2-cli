@@ -1,3 +1,4 @@
+import { BuiltinShapes } from '../builtins/shapes/BuiltinShapes.js';
 import { ShapeFactory } from '../domain/ShapeFactory.js';
 import { SvgCodec } from '../infrastructure/SvgCodec.js';
 import { SvgFileStorage } from '../infrastructure/SvgFileStorage.js';
@@ -34,7 +35,7 @@ export class CliApplication {
     terminal: boolean = false,
   ): Repl {
     const registry = new CommandRegistry();
-    const factory = new ShapeFactory();
+    const factory = new ShapeFactory(new BuiltinShapes().providers());
     const session = new EditorSession(factory, new SvgFileStorage(new SvgCodec(factory)));
     registry.register(new InitCliCommand(session));
     registry.register(new CanvasCliCommand(session));

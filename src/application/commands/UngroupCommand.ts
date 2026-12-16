@@ -9,7 +9,7 @@ export class UngroupCommand extends EditCommand {
     const shape = document.find(this.id);
     const count = shape.children.length;
     new HierarchyEditor(document).ungroup(this.id);
-    this.result = `${shape.tagName}#${shape.id} ungrouped`;
-    this.reversedResult = `${shape.tagName}#${shape.id} restored with ${count} children`;
+    this.result = `${shape.kind}#${shape.id} ungrouped`;
+    this.reversedResult = `${shape.kind}#${shape.id} restored with ${count} children`;
   }
 }

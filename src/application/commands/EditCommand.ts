@@ -1,10 +1,10 @@
 import type { DocumentMemento } from '../../domain/DocumentMemento.js';
 import type { SvgDocument } from '../../domain/SvgDocument.js';
 import type { EditorSession } from '../EditorSession.js';
-import type { Command } from './Command.js';
+import type { UndoableCommand } from './UndoableCommand.js';
 
-/** Transactional Command base: snapshots are owned by the command, not the CLI. */
-export abstract class EditCommand implements Command {
+/** Transactional UndoableCommand base: snapshots are owned by the command, not the CLI. */
+export abstract class EditCommand implements UndoableCommand {
   protected result = '';
   protected reversedResult = '';
 

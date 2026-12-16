@@ -1,9 +1,11 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
+import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EditorSession } from '../src/application/EditorSession.js';
 
 function scene(): EditorSession {
-  const session = new EditorSession(); session.initialize();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers())); session.initialize();
   session.create('rect', 'bg', ['0', '0', '800', '600']);
   session.create('g', 'outer', []);
   session.create('g', 'left', [], 'outer');
@@ -177,7 +179,7 @@ test('case-sensitive group IDs and nested multi-level common parents are handled
 });
 
 test('all five structural operations require an initialized document', () => {
-  const session = new EditorSession();
+  const session = new EditorSession(new ShapeFactory(new BuiltinShapes().providers()));
   for (const action of [() => session.group('g', ['a', 'b']), () => session.ungroup('g'),
     () => session.addto('g', 'a'), () => session.front('a'), () => session.back('a')]) {
     assert.throws(action, { message: "no document. use 'init' or 'read' first" });

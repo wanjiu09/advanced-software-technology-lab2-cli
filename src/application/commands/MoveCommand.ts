@@ -8,9 +8,10 @@ export class MoveCommand extends EditCommand {
 
   protected override apply(document: SvgDocument): void {
     const shape = document.find(this.id);
+    shape.parent?.assertIndependentChild(shape);
     const before = shape.points[0];
     shape.move(this.dx, this.dy);
-    const name = `${shape.tagName}#${shape.id}`;
+    const name = `${shape.kind}#${shape.id}`;
     const after = shape.points[0];
     this.result = after === undefined ? `${name} moved by (${this.dx},${this.dy})`
       : `${name} moved to (${after[0]},${after[1]})`;

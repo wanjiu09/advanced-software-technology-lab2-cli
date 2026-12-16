@@ -1,10 +1,11 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { EditorSession } from '../src/application/EditorSession.js';
 import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import { SvgDocument } from '../src/domain/SvgDocument.js';
 import { MemorySvgStorage } from './support/MemorySvgStorage.js';
-const factory = new ShapeFactory();
+const factory = new ShapeFactory(new BuiltinShapes().providers());
 
 function setup(): { session: EditorSession; storage: MemorySvgStorage } {
   const storage = new MemorySvgStorage();

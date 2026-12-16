@@ -21,7 +21,8 @@ export class CreateCommand extends EditCommand {
   protected override apply(document: SvgDocument): void {
     const shape = this.factory.create(this.type, this.id, this.attributes);
     document.add(shape, this.containerId);
-    this.result = `${shape.tagName}#${shape.id} created${this.containerId === undefined ? '' : ` in g#${this.containerId}`}`;
-    this.reversedResult = `${shape.tagName}#${shape.id} deleted`;
+    const parent = this.containerId === undefined ? '' : ` in ${document.findContainer(this.containerId).kind}#${this.containerId}`;
+    this.result = this.factory.created(shape) + parent;
+    this.reversedResult = `${shape.kind}#${shape.id} deleted`;
   }
 }

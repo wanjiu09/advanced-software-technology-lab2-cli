@@ -1,4 +1,4 @@
-export interface Command {
+export interface UndoableCommand {
   readonly summary: string;
   readonly undoSummary: string;
   readonly redoSummary: string;

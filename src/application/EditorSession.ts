@@ -9,10 +9,10 @@ import { SetCommand } from './commands/SetCommand.js';
 import { ScaleCommand } from './commands/ScaleCommand.js';
 import { MoveCommand } from './commands/MoveCommand.js';
 import { HistoryManager } from './HistoryManager.js';
-import type { Command } from './commands/Command.js';
+import type { UndoableCommand } from './commands/UndoableCommand.js';
 import { Geometry } from '../domain/Geometry.js';
 import type { Shape } from '../domain/Shape.js';
-import { ShapeFactory } from '../domain/ShapeFactory.js';
+import type { ShapeFactory } from '../domain/ShapeFactory.js';
 import { SvgDocument } from '../domain/SvgDocument.js';
 import { CreateCommand } from './commands/CreateCommand.js';
 import type { ShapeView } from './ShapeView.js';
@@ -23,7 +23,9 @@ export class EditorSession {
   private path: string | undefined;
   private ioPending = false;
 
-  public constructor(private readonly factory = new ShapeFactory(), private readonly storage?: SvgStorage) {}
+  public constructor(private readonly factory: ShapeFactory, private readonly storage?: SvgStorage) {}
+
+  public extraSyntax(): readonly string[] { return this.factory.extraSyntax(); }
 
   public requireDocument(): SvgDocument {
     if (this.document === undefined) throw new Error("no document. use 'init' or 'read' first");
@@ -63,7 +65,7 @@ export class EditorSession {
     return this.executeEdit(command);
   }
 
-  public executeEdit(command: Command): string {
+  public executeEdit(command: UndoableCommand): string {
     this.requireIdle();
     this.requireDocument();
     return this.history.execute(command);
@@ -80,7 +82,7 @@ export class EditorSession {
   }
 
   public set(id: string, attribute: string, value: string): string {
-    return this.executeEdit(new SetCommand(this, id, attribute, value));
+    return this.executeEdit(new SetCommand(this, this.factory, id, attribute, value));
   }
 
   public delete(id: string): string {
@@ -123,7 +125,7 @@ export class EditorSession {
     const document = this.requireDocument();
     if (id !== undefined) return this.view(document.find(id));
     return Object.freeze({
-      id: undefined, tagName: 'svg', parent: undefined,
+      id: undefined, kind: 'svg', isContainer: true, tagName: 'svg', parent: undefined,
       attributes: Object.freeze({ width: String(document.width), height: String(document.height) }),
       text: undefined, points: Object.freeze([]), geometryNames: Object.freeze([]),
       children: Object.freeze(document.children.map((child) => this.view(child))),
@@ -175,7 +177,7 @@ export class EditorSession {
   private view(shape: Shape): ShapeView {
     const parent = shape.parent;
     return Object.freeze({
-      id: shape.id, tagName: shape.tagName,
+      id: shape.id, kind: shape.kind, isContainer: shape.isContainer, tagName: shape.tagName,
       parent: parent === null ? undefined : parent.id === undefined ? 'svg' : `${parent.tagName}#${parent.id}`,
       attributes: shape.attributes, text: shape.text,
       points: shape.points, geometryNames: shape.geometryNames,

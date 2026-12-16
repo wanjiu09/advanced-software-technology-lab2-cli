@@ -17,7 +17,8 @@ export class HierarchyEditor {
     for (const id of ids) {
       if (seen.has(id)) throw new Error(`duplicate shape id: ${id}`);
       seen.add(id);
-      this.document.find(id);
+      const shape = this.document.find(id);
+      this.parentOf(shape).assertIndependentChild(shape);
     }
     const ordered = [...this.document.descendants()].filter((shape) => seen.has(shape.id));
     const selected = new Set<TreeNode>(ordered);
@@ -47,6 +48,7 @@ export class HierarchyEditor {
 
   public ungroup(id: string): void {
     const group = this.document.findContainer(id);
+    group.assertUngroupable();
     const parent = this.parentOf(group);
     if (parent === this.document) throw new Error(`cannot ungroup top-level container: ${id}`);
     let index = parent.children.indexOf(group);

@@ -1,5 +1,5 @@
-import { GeometricShape } from './GeometricShape.js';
-import { Geometry } from './Geometry.js';
+import { GeometricShape } from '../../domain/GeometricShape.js';
+import { Geometry } from '../../domain/Geometry.js';
 
 export class Ellipse extends GeometricShape {
   public constructor(id: string, cx = 0, cy = 0, rx = 0, ry = 0) {

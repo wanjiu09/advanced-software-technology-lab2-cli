@@ -1,3 +1,5 @@
+import { BuiltinShapes } from '../src/builtins/shapes/BuiltinShapes.js';
+import { ShapeFactory } from '../src/domain/ShapeFactory.js';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { copyFile, mkdtemp, readFile, rm } from 'node:fs/promises';
@@ -10,7 +12,7 @@ import { SvgCodec } from '../src/infrastructure/SvgCodec.js';
 const entry = fileURLToPath(new URL('../src/bootstrap/main.js', import.meta.url));
 const fixture = (name: string) => resolve('tests/fixtures', name);
 function replay(lines: readonly string[], cwd: string): string {
-  const result = spawnSync(process.execPath, [entry], { cwd, input: `${lines.join('\n')}\n`, encoding: 'utf8', timeout: 10000 });
+  const result = spawnSync(process.execPath, [entry, '--no-plugins'], { cwd, input: `${lines.join('\n')}\n`, encoding: 'utf8', timeout: 10000 });
   assert.equal(result.error, undefined); assert.equal(result.status, 0); assert.equal(result.stderr, '');
   return result.stdout.replaceAll('svg> ', '').trim();
 }
@@ -62,7 +64,7 @@ svg (400x300)
 │   └── circle#c2  cx=5 cy=5 r=2
 └── ellipse#e1     cx=1 cy=2 rx=3 ry=4
 `));
-    assert.equal(new SvgCodec().decode(await readFile(join(dir, 'demo.svg'), 'utf8')).document.size, 5);
+    assert.equal(new SvgCodec(new ShapeFactory(new BuiltinShapes().providers())).decode(await readFile(join(dir, 'demo.svg'), 'utf8')).document.size, 5);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 
@@ -88,7 +90,7 @@ test('assignment background imports, saves, edits and restores text presentation
     assert.ok(output.includes('warning: assigned id rect1 to unnamed <rect>'));
     assert.ok(output.includes('warning: assigned id text1 to unnamed <text>'));
     assert.ok(output.includes('x=318 y=75.4'));
-    const codec = new SvgCodec();
+    const codec = new SvgCodec(new ShapeFactory(new BuiltinShapes().providers()));
     const source = codec.decode(await readFile(fixture('task-background.svg'), 'utf8')).document;
     const restored = codec.decode(await readFile(join(dir, 'out.svg'), 'utf8')).document;
     assert.equal(restored.size, 6);
@@ -112,7 +114,7 @@ test('assignment flowchart A survives composite edits and round-trip with restor
     assert.ok(output.includes('line#arrow1 (280,130) -> (520,130) stroke=black'));
     assert.ok(output.includes('g#node2 moved back by (0,-100)'));
     assert.ok(output.includes('x=520 y=100 width=160 height=60'));
-    const document = new SvgCodec().decode(await readFile(join(dir, 'flowchart.svg'), 'utf8')).document;
+    const document = new SvgCodec(new ShapeFactory(new BuiltinShapes().providers())).decode(await readFile(join(dir, 'flowchart.svg'), 'utf8')).document;
     assert.equal(document.size, 8);
     assert.equal(document.find('process-label').text, '处理数据 v2');
     assert.equal(document.find('process-label').parent?.id, 'node2');
@@ -121,7 +123,7 @@ test('assignment flowchart A survives composite edits and round-trip with restor
 });
 
 test('assignment minimal SVG imports with all four elements and unchanged hierarchy', async () => {
-  const document = new SvgCodec().decode(await readFile(fixture('task-minimal.svg'), 'utf8')).document;
+  const document = new SvgCodec(new ShapeFactory(new BuiltinShapes().providers())).decode(await readFile(fixture('task-minimal.svg'), 'utf8')).document;
   assert.equal(document.size, 4);
   assert.equal(document.find('flow').children.length, 3);
   assert.equal(document.find('edge').attributes.stroke, 'black');

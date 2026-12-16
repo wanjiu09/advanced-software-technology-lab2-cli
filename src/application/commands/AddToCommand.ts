@@ -10,7 +10,7 @@ export class AddToCommand extends EditCommand {
     const parent = document.find(this.id).parent;
     new HierarchyEditor(document).addto(this.containerId, this.id);
     const shape = document.find(this.id);
-    this.result = `${shape.tagName}#${shape.id} moved into g#${this.containerId}`;
-    this.reversedResult = `${shape.tagName}#${shape.id} moved into ${parent?.id === undefined ? 'svg' : `${parent.tagName}#${parent.id}`}`;
+    this.result = `${shape.kind}#${shape.id} moved into ${document.findContainer(this.containerId).kind}#${this.containerId}`;
+    this.reversedResult = `${shape.kind}#${shape.id} moved into ${parent?.id === undefined ? 'svg' : `${parent.tagName}#${parent.id}`}`;
   }
 }

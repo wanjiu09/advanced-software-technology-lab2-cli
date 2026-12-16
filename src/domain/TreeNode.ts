@@ -62,12 +62,16 @@ export abstract class TreeNode {
     shape.parentNode = this;
   }
 
+  /** Containers can reserve parts that only move or detach with their owner. */
+  public assertIndependentChild(_shape: Shape): void {}
+
   public removeChild(shape: Shape): void {
     this.requireContainer();
     const index = this.childNodes.indexOf(shape);
     if (index < 0) {
       throw new Error(`shape is not a child: ${shape.id}`);
     }
+    this.assertIndependentChild(shape);
     this.childNodes.splice(index, 1);
     shape.parentNode = null;
   }
