@@ -1,23 +1,46 @@
+import type { TreeDecorator, TreeLabel } from '../api/TreeDecorator.js';
 import type { ShapeView } from '../application/ShapeView.js';
 
 export class ShapePresenter {
-  public tree(view: ShapeView): readonly string[] {
-    const lines = [view.id === undefined
-      ? `svg (${view.attributes.width}x${view.attributes.height})`
-      : this.summary(view)];
-    this.children(view.children, '', lines);
+  public tree(view: ShapeView, decorators: readonly TreeDecorator[] = []): readonly string[] {
+    const labels = [...decorators]
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+      .map((decorator) => this.prepare(decorator, view));
+    const lines = [this.line(view, labels)];
+    this.children(view.children, '', lines, labels);
     return lines;
   }
 
   public show(view: ShapeView): readonly string[] {
     const geometry = view.geometryNames.map((name) => `${name}=${view.attributes[name]}`).join(' ');
     return [
-      `${view.tagName}#${view.id}  parent=${view.parent ?? 'none'}`,
+      `${view.kind}#${view.id}  parent=${view.parent ?? 'none'}`,
       ...(geometry ? [`  ${geometry}`] : []),
       ...Object.entries(view.attributes).filter(([name]) => name !== 'id' && !view.geometryNames.includes(name))
         .map(([name, value]) => `  ${name}=${value}`),
       ...(view.text === undefined ? [] : [`  text=${JSON.stringify(view.text)}`]),
     ];
+  }
+
+  private prepare(decorator: TreeDecorator, view: ShapeView): TreeLabel {
+    const label = decorator.labels(view);
+    if (typeof label !== 'function') throw new Error(`invalid tree decorator: ${decorator.name}`);
+    return (node) => {
+      const text = label(node);
+      if (text === undefined) return undefined;
+      if (typeof text !== 'string' || !text || text.trim() !== text || /[\r\n\u2028\u2029]/u.test(text)) {
+        throw new Error(`invalid tree decorator: ${decorator.name}`);
+      }
+      return text;
+    };
+  }
+
+  private line(view: ShapeView, labels: readonly TreeLabel[]): string {
+    const title = view.id === undefined
+      ? `svg (${view.attributes.width}x${view.attributes.height})`
+      : this.summary(view);
+    const suffixes = labels.map((label) => label(view)).filter((value) => value !== undefined);
+    return [title, ...suffixes].join(' ');
   }
 
   private summary(view: ShapeView): string {
@@ -30,11 +53,11 @@ export class ShapePresenter {
     return [`${view.tagName}#${view.id}`, ...properties].join(' ');
   }
 
-  private children(views: readonly ShapeView[], prefix: string, lines: string[]): void {
+  private children(views: readonly ShapeView[], prefix: string, lines: string[], labels: readonly TreeLabel[]): void {
     views.forEach((view, index) => {
       const last = index === views.length - 1;
-      lines.push(`${prefix}${last ? '└── ' : '├── '}${this.summary(view)}`);
-      this.children(view.children, `${prefix}${last ? '    ' : '│   '}`, lines);
+      lines.push(`${prefix}${last ? '└── ' : '├── '}${this.line(view, labels)}`);
+      this.children(view.children, `${prefix}${last ? '    ' : '│   '}`, lines, labels);
     });
   }
 }

@@ -12,6 +12,7 @@ import { HistoryManager } from './HistoryManager.js';
 import type { UndoableCommand } from './commands/UndoableCommand.js';
 import { Geometry } from '../domain/Geometry.js';
 import type { Shape } from '../domain/Shape.js';
+import type { TreeDecorator } from '../api/TreeDecorator.js';
 import type { ShapeFactory } from '../domain/ShapeFactory.js';
 import { SvgDocument } from '../domain/SvgDocument.js';
 import { CreateCommand } from './commands/CreateCommand.js';
@@ -23,9 +24,35 @@ export class EditorSession {
   private path: string | undefined;
   private ioPending = false;
 
-  public constructor(private readonly factory: ShapeFactory, private readonly storage?: SvgStorage) {}
+  private activeDecorators: readonly TreeDecorator[];
+
+  public constructor(
+    private readonly factory: ShapeFactory,
+    private readonly storage?: SvgStorage,
+    decorators: readonly TreeDecorator[] = [],
+    private readonly warn: (message: string) => void = () => {},
+  ) {
+    this.activeDecorators = [...decorators];
+  }
 
   public extraSyntax(): readonly string[] { return this.factory.extraSyntax(); }
+
+  public get decorators(): readonly TreeDecorator[] { return this.activeDecorators; }
+
+  // A broken observer must not turn an already completed save into a failed edit.
+  private checkpoint(): void {
+    if (!this.activeDecorators.length) return;
+    const snapshot = this.tree();
+    this.activeDecorators = this.activeDecorators.filter(decorator => {
+      try {
+        decorator.checkpoint?.(snapshot);
+        return true;
+      } catch {
+        this.warn(`warning: disabled tree decorator: ${decorator.name}`);
+        return false;
+      }
+    });
+  }
 
   public requireDocument(): SvgDocument {
     if (this.document === undefined) throw new Error("no document. use 'init' or 'read' first");
@@ -41,6 +68,7 @@ export class EditorSession {
     this.document = document;
     this.path = undefined;
     this.history.barrier();
+    this.checkpoint();
   }
 
   public canvas(width?: string, height?: string): Readonly<{ width: number; height: number }> {
@@ -145,6 +173,7 @@ export class EditorSession {
       this.document = result.document;
       this.path = result.path;
       this.history.barrier();
+      this.checkpoint();
       return [...result.warnings, `read ${path} (${result.document.size} elements)`];
     } finally { this.ioPending = false; }
   }
@@ -161,6 +190,7 @@ export class EditorSession {
       const savedPath = await storage.write(target, snapshot);
       this.path = savedPath;
       this.history.barrier();
+      this.checkpoint();
       return [`saved to ${target} (${snapshot.size} elements)`];
     } finally { this.ioPending = false; }
   }

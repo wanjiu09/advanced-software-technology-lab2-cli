@@ -9,6 +9,6 @@ export class TreeCliCommand extends CliCommand {
   }
   public override execute(args: readonly string[]): readonly string[] {
     if (args.length > 1) throw new Error('usage: tree [id]');
-    return this.presenter.tree(this.session.tree(args[0]));
+    return this.presenter.tree(this.session.tree(args[0]), this.session.decorators);
   }
 }

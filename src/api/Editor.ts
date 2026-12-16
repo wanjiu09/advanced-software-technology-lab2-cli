@@ -4,6 +4,7 @@ import type { TreeDecorator } from './TreeDecorator.js';
 /** Capability for trusted editing commands. Optional commands only receive PluginContext. */
 export interface Editor {
   extraSyntax(): readonly string[];
+  readonly decorators: readonly TreeDecorator[];
   initialize(width?: string, height?: string): void;
   canvas(width?: string, height?: string): Readonly<{ width: number; height: number }>;
   create(type: string, id: string, values: readonly string[], containerId?: string): string;
