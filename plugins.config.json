@@ -11,6 +11,9 @@
     },
     {
       "module": "./dist/plugins/tree-star"
+    },
+    {
+      "module": "./dist/plugins/tree-box"
     }
   ]
 }
