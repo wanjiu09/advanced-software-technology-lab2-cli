@@ -1,0 +1,40 @@
+svg-editor 0.1 — type 'help' for commands
+svg> [DIR]  docs
+[DIR]  plugins
+[FILE]  .env.example
+[FILE]  demo.svg
+[FILE]  package.json
+svg> canvas 800x600 created
+svg> (total 0, containers 0)
+svg> g#flow created
+svg> box#n1 created (g#n1 + rect#n1-rect + text#n1-label) in g#flow
+svg> circle#mark created in g#flow
+svg> rect#card created
+svg> text#title created
+svg> rect: 2  text: 2  circle: 1  (total 5, containers 2)
+svg> svg (800x600) *
+├── g#flow *
+│   ├── g#n1 (box) *
+│   │   ├── rect#n1-rect x=120 y=100 w=160 h=60 fill=#4a90d9 *
+│   │   └── text#n1-label (140,135) "开始" *
+│   └── circle#mark cx=40 cy=60 r=10 *
+├── rect#card x=0 y=0 w=10 h=20 *
+└── text#title (12,15) "文本" *
+svg> box#n1 label updated: "继续"
+svg> box#n1 label restored: "开始"
+svg> rect: 2  text: 2  circle: 1  (total 5, containers 2)
+svg> [DIR]  docs
+[DIR]  plugins
+[FILE]  .env.example
+[FILE]  demo.svg
+[FILE]  package.json
+svg> box#n1 label updated: "继续"
+svg> text#n1-label  parent=g#n1
+  x=140 y=135
+  text="继续"
+svg> [DIR]  docs
+[DIR]  plugins
+[FILE]  .env.example
+[FILE]  demo.svg
+[FILE]  package.json
+svg> 

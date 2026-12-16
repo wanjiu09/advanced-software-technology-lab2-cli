@@ -1,0 +1,17 @@
+dir
+init
+stats
+create g flow
+create box n1 120 100 160 60 "开始" in flow
+create circle mark 40 60 10 in flow
+create rect card 0 0 10 20
+create text title 12 15 "文本"
+stats
+tree
+set n1 label "继续"
+undo
+stats
+dir
+redo
+show n1-label
+dir

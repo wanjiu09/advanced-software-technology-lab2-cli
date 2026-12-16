@@ -684,6 +684,216 @@
   ],
   "after": [
     {
+      "path": "plugins/command-dir/DirCommand.ts",
+      "layer": "plugins",
+      "blob": "b875f3d70473d98afdb9ab583452816f58f480a3",
+      "responsibility": "执行 command-dir 的命令并提供帮助",
+      "exports": [
+        "DirCommand"
+      ],
+      "lines": 35,
+      "complexity": 12
+    },
+    {
+      "path": "plugins/command-dir/DirPlugin.ts",
+      "layer": "plugins",
+      "blob": "1ac6d8f94e002b5ca74a09704bb45b10e571bbd4",
+      "responsibility": "注册 command-dir 的扩展项",
+      "exports": [
+        "DirPlugin"
+      ],
+      "lines": 9,
+      "complexity": 1
+    },
+    {
+      "path": "plugins/command-dir/DirectoryReader.ts",
+      "layer": "plugins",
+      "blob": "a9c76d1dc8f14cd5147640a55c8a6329cab4462e",
+      "responsibility": "定义工作目录和直接子项的访问接口",
+      "exports": [
+        "DirectoryEntry",
+        "DirectoryReader"
+      ],
+      "lines": 10,
+      "complexity": 0
+    },
+    {
+      "path": "plugins/command-dir/NodeDirectoryReader.ts",
+      "layer": "plugins",
+      "blob": "142b32c8b077181803f9336f2eb99d28f602982f",
+      "responsibility": "从 Node 文件系统适配出目录项并过滤特殊文件",
+      "exports": [
+        "NodeDirectoryReader"
+      ],
+      "lines": 19,
+      "complexity": 5
+    },
+    {
+      "path": "plugins/command-dir/index.ts",
+      "layer": "plugins",
+      "blob": "fd9445d38b73c04926a60014cc6c66cfd50827a2",
+      "responsibility": "导出 command-dir 的激活入口",
+      "exports": [
+        "DirPlugin as default"
+      ],
+      "lines": 1,
+      "complexity": 0
+    },
+    {
+      "path": "plugins/command-stats/ShapeStatistics.ts",
+      "layer": "plugins",
+      "blob": "5a67ab06e129a22e719a5a86facb2edeff0b1a60",
+      "responsibility": "遍历子树，按类型累计叶子并统计容器",
+      "exports": [
+        "ShapeStatistics"
+      ],
+      "lines": 23,
+      "complexity": 6
+    },
+    {
+      "path": "plugins/command-stats/StatsCommand.ts",
+      "layer": "plugins",
+      "blob": "d8550611147a139e3be51b8c081dd93fa1de4ca6",
+      "responsibility": "执行 command-stats 的命令并提供帮助",
+      "exports": [
+        "StatsCommand"
+      ],
+      "lines": 20,
+      "complexity": 5
+    },
+    {
+      "path": "plugins/command-stats/StatsPlugin.ts",
+      "layer": "plugins",
+      "blob": "f4dd1c521299096ff28806ff2f69b04edcf49e3a",
+      "responsibility": "注册 command-stats 的扩展项",
+      "exports": [
+        "StatsPlugin"
+      ],
+      "lines": 8,
+      "complexity": 2
+    },
+    {
+      "path": "plugins/command-stats/index.ts",
+      "layer": "plugins",
+      "blob": "13340c3b126675b037ee2a9117a7c9a3be613f40",
+      "responsibility": "导出 command-stats 的激活入口",
+      "exports": [
+        "StatsPlugin as default"
+      ],
+      "lines": 1,
+      "complexity": 0
+    },
+    {
+      "path": "plugins/shape-box/Box.ts",
+      "layer": "plugins",
+      "blob": "089984d659463637b2aac42a5d5530efa87e0207",
+      "responsibility": "维护 shape-box 的复合结构约束",
+      "exports": [
+        "Box"
+      ],
+      "lines": 37,
+      "complexity": 15
+    },
+    {
+      "path": "plugins/shape-box/BoxAttributes.ts",
+      "layer": "plugins",
+      "blob": "1ecb3f30b9144c9805e959e2d546b84054d66bdf",
+      "responsibility": "匹配并应用 shape-box 的属性修改",
+      "exports": [
+        "BoxAttributes"
+      ],
+      "lines": 34,
+      "complexity": 8
+    },
+    {
+      "path": "plugins/shape-box/BoxProvider.ts",
+      "layer": "plugins",
+      "blob": "32fda83ab1e9240f30d92a70b075dd965c6d32eb",
+      "responsibility": "创建和读回 shape-box 的图形",
+      "exports": [
+        "BoxProvider"
+      ],
+      "lines": 37,
+      "complexity": 11
+    },
+    {
+      "path": "plugins/shape-box/index.ts",
+      "layer": "plugins",
+      "blob": "9a8ca5602fe14b2b13053c0cfa0a3b1fa96e2d03",
+      "responsibility": "导出 shape-box 的激活入口",
+      "exports": [
+        "BoxPlugin"
+      ],
+      "lines": 10,
+      "complexity": 1
+    },
+    {
+      "path": "plugins/tree-box/BoxTypeLabel.ts",
+      "layer": "plugins",
+      "blob": "4e2159fe6788c6779ebc37b1164cd99f92eb7f75",
+      "responsibility": "计算 tree-box 的树行标签",
+      "exports": [
+        "BoxTypeLabel"
+      ],
+      "lines": 9,
+      "complexity": 4
+    },
+    {
+      "path": "plugins/tree-box/TreeBoxPlugin.ts",
+      "layer": "plugins",
+      "blob": "bb45179781597859036f4503a23f43eeb46a58c0",
+      "responsibility": "注册 tree-box 的扩展项",
+      "exports": [
+        "TreeBoxPlugin"
+      ],
+      "lines": 8,
+      "complexity": 1
+    },
+    {
+      "path": "plugins/tree-box/index.ts",
+      "layer": "plugins",
+      "blob": "c0791d93d1d3d5d48d262121ffcbdf21bbd3b4cf",
+      "responsibility": "导出 tree-box 的激活入口",
+      "exports": [
+        "TreeBoxPlugin as default"
+      ],
+      "lines": 1,
+      "complexity": 0
+    },
+    {
+      "path": "plugins/tree-star/ModifiedStar.ts",
+      "layer": "plugins",
+      "blob": "9ec1880eb30004a013f7de40339a804aca4aa054",
+      "responsibility": "对照保存点计算 tree-star 的树行标签",
+      "exports": [
+        "ModifiedStar"
+      ],
+      "lines": 41,
+      "complexity": 12
+    },
+    {
+      "path": "plugins/tree-star/TreeStarPlugin.ts",
+      "layer": "plugins",
+      "blob": "4d636c579605e76c7d5094aa3656430d7bcea7fe",
+      "responsibility": "注册 tree-star 的扩展项",
+      "exports": [
+        "TreeStarPlugin"
+      ],
+      "lines": 8,
+      "complexity": 1
+    },
+    {
+      "path": "plugins/tree-star/index.ts",
+      "layer": "plugins",
+      "blob": "fbf660431356a0a3683ef77ffa467d44eea964cf",
+      "responsibility": "导出 tree-star 的激活入口",
+      "exports": [
+        "TreeStarPlugin as default"
+      ],
+      "lines": 1,
+      "complexity": 0
+    },
+    {
       "path": "src/api/AttributeHandler.ts",
       "layer": "core",
       "blob": "c9ccbe32727124ec5ccf4a71e201d1c4e60f8de6",
@@ -1456,13 +1666,13 @@
     {
       "path": "src/host/compose.ts",
       "layer": "composition",
-      "blob": "ecd3f5e7db1624d6bd4f398866cc048db1cb207a",
+      "blob": "c199a04a980545861ceacffeb8cb8cce925a654f",
       "responsibility": "按代码声明的顺序装入插件",
       "exports": [
         "compose"
       ],
-      "lines": 4,
-      "complexity": 1
+      "lines": 14,
+      "complexity": 6
     },
     {
       "path": "src/host/loader/PluginConfig.ts",

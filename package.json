@@ -15,7 +15,9 @@
     "test": "npm run build --silent && tsc -p tsconfig.test.json && node scripts/manifests.mjs .test-dist && node --test .test-dist/tests/*.test.js",
     "verify:base": "node scripts/final-baseline.mjs",
     "verify:deps": "node scripts/boundaries.mjs",
-    "metrics": "node scripts/metrics.mjs"
+    "metrics": "node scripts/metrics.mjs",
+    "verify:history": "node scripts/check-history.mjs",
+    "verify": "npm run typecheck && npm test && npm run verify:deps && npm run verify:base && npm run verify:history && npm run metrics && git diff --exit-code p2 -- docs/metrics"
   },
   "devDependencies": {
     "@types/node": "20.19.43",

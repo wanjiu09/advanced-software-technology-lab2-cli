@@ -29,18 +29,18 @@
     },
     "composition": {
       "files": 6,
-      "lines": 199,
-      "complexity": 80
+      "lines": 209,
+      "complexity": 85
     },
     "plugins": {
-      "files": 28,
-      "lines": 531,
-      "complexity": 111
+      "files": 47,
+      "lines": 843,
+      "complexity": 195
     },
     "total": {
-      "files": 77,
-      "lines": 2734,
-      "complexity": 755
+      "files": 96,
+      "lines": 3056,
+      "complexity": 844
     }
   },
   "delta": {
@@ -51,18 +51,18 @@
     },
     "composition": {
       "files": 4,
-      "lines": 128,
-      "complexity": 78
+      "lines": 138,
+      "complexity": 83
     },
     "plugins": {
-      "files": 28,
-      "lines": 531,
-      "complexity": 111
+      "files": 47,
+      "lines": 843,
+      "complexity": 195
     },
     "total": {
-      "files": 15,
-      "lines": 647,
-      "complexity": 208
+      "files": 34,
+      "lines": 969,
+      "complexity": 297
     }
   }
 }
