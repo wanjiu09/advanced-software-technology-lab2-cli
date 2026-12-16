@@ -5,4 +5,6 @@ export async function compose(loader: PluginLoader): Promise<void> {
     () => import('../../plugins/command-stats/index.js'));
   await loader.code(new URL('../../plugins/command-dir/index.js', import.meta.url),
     () => import('../../plugins/command-dir/index.js'));
+  await loader.code(new URL('../../plugins/shape-box/index.js', import.meta.url),
+    () => import('../../plugins/shape-box/index.js'));
 }
