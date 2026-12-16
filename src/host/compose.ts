@@ -1,4 +1,6 @@
 import type { PluginLoader } from './loader/PluginLoader.js';
 
-export async function compose(_loader: PluginLoader): Promise<void> {
+export async function compose(loader: PluginLoader): Promise<void> {
+  await loader.code(new URL('../../plugins/command-stats/index.js', import.meta.url),
+    () => import('../../plugins/command-stats/index.js'));
 }
