@@ -1,0 +1,1546 @@
+{
+  "before": [
+    {
+      "path": "src/application/EditorSession.ts",
+      "layer": "core",
+      "blob": "1caf5a34c599f6debcb8e3779c9f7ec79171d714",
+      "responsibility": "管理活动文档和编辑会话",
+      "exports": [
+        "EditorSession"
+      ],
+      "lines": 185,
+      "complexity": 41
+    },
+    {
+      "path": "src/application/HistoryManager.ts",
+      "layer": "core",
+      "blob": "323bd2372062166e4627ee081fe0c166070089a9",
+      "responsibility": "维护撤销、重做和文档屏障",
+      "exports": [
+        "HistoryManager"
+      ],
+      "lines": 46,
+      "complexity": 8
+    },
+    {
+      "path": "src/application/ShapeView.ts",
+      "layer": "core",
+      "blob": "e4a79b483d2c54c62b8f0d566c0558ee6bfeb2f0",
+      "responsibility": "定义只读图形投影",
+      "exports": [
+        "ShapeView"
+      ],
+      "lines": 11,
+      "complexity": 0
+    },
+    {
+      "path": "src/application/commands/AddToCommand.ts",
+      "layer": "core",
+      "blob": "82123cc875410c509953ca269a3ae8f2848923d7",
+      "responsibility": "实现可撤销的 addto 操作",
+      "exports": [
+        "AddToCommand"
+      ],
+      "lines": 16,
+      "complexity": 3
+    },
+    {
+      "path": "src/application/commands/BackCommand.ts",
+      "layer": "core",
+      "blob": "6f204b6cfbaa021c15866806093a4b0d643221ee",
+      "responsibility": "实现可撤销的 back 操作",
+      "exports": [
+        "BackCommand"
+      ],
+      "lines": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/Command.ts",
+      "layer": "core",
+      "blob": "89cb34cb9526ad7b2e4e2bb8a537402c1e7d6c7e",
+      "responsibility": "定义可撤销的编辑操作",
+      "exports": [
+        "Command"
+      ],
+      "lines": 8,
+      "complexity": 0
+    },
+    {
+      "path": "src/application/commands/CreateCommand.ts",
+      "layer": "core",
+      "blob": "a8df040add118d0af7d7428a82c2e185411a389c",
+      "responsibility": "实现可撤销的 create 操作",
+      "exports": [
+        "CreateCommand"
+      ],
+      "lines": 27,
+      "complexity": 3
+    },
+    {
+      "path": "src/application/commands/DeleteCommand.ts",
+      "layer": "core",
+      "blob": "8db807a8517c18de11bfa4994da18229c0291ca2",
+      "responsibility": "实现可撤销的 delete 操作",
+      "exports": [
+        "DeleteCommand"
+      ],
+      "lines": 16,
+      "complexity": 4
+    },
+    {
+      "path": "src/application/commands/EditCommand.ts",
+      "layer": "core",
+      "blob": "4cec0df6366c5851c32db7d6cddd87dd113ad727",
+      "responsibility": "管理编辑前后快照及失败回滚",
+      "exports": [
+        "EditCommand"
+      ],
+      "lines": 60,
+      "complexity": 15
+    },
+    {
+      "path": "src/application/commands/FrontCommand.ts",
+      "layer": "core",
+      "blob": "2a255dfe0e4d663d2973fc10f8c0f31b8865bf3c",
+      "responsibility": "实现可撤销的 front 操作",
+      "exports": [
+        "FrontCommand"
+      ],
+      "lines": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/GroupCommand.ts",
+      "layer": "core",
+      "blob": "35cc359ce28a0ff727a8e495da783cc7ee755690",
+      "responsibility": "实现可撤销的 group 操作",
+      "exports": [
+        "GroupCommand"
+      ],
+      "lines": 20,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/MoveCommand.ts",
+      "layer": "core",
+      "blob": "35ddffc807443d3886caf520988f3a71964f43d0",
+      "responsibility": "实现可撤销的 move 操作",
+      "exports": [
+        "MoveCommand"
+      ],
+      "lines": 20,
+      "complexity": 4
+    },
+    {
+      "path": "src/application/commands/ScaleCommand.ts",
+      "layer": "core",
+      "blob": "d4fa25155f8825ec73cf9532fd72bcc02eedeaa4",
+      "responsibility": "实现可撤销的 scale 操作",
+      "exports": [
+        "ScaleCommand"
+      ],
+      "lines": 15,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/SetCommand.ts",
+      "layer": "core",
+      "blob": "02da582d4dc07217d199c2d3eabec4699f7069ce",
+      "responsibility": "实现可撤销的 set 操作",
+      "exports": [
+        "SetCommand"
+      ],
+      "lines": 16,
+      "complexity": 4
+    },
+    {
+      "path": "src/application/commands/UngroupCommand.ts",
+      "layer": "core",
+      "blob": "e79c266ff52b9537f3e6335f489c4d7a2a9ea90d",
+      "responsibility": "实现可撤销的 ungroup 操作",
+      "exports": [
+        "UngroupCommand"
+      ],
+      "lines": 15,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/ports/SvgStorage.ts",
+      "layer": "core",
+      "blob": "bccaedece46b8af92850f57aad3cb377f12e4f54",
+      "responsibility": "定义 SVG 存档读写接口",
+      "exports": [
+        "SvgReadResult",
+        "SvgStorage"
+      ],
+      "lines": 12,
+      "complexity": 0
+    },
+    {
+      "path": "src/bootstrap/CliApplication.ts",
+      "layer": "composition",
+      "blob": "f9ac270160530276b6cb7adad0092e4464a2449d",
+      "responsibility": "组装会话、存储和命令分发",
+      "exports": [
+        "CliApplication"
+      ],
+      "lines": 66,
+      "complexity": 1
+    },
+    {
+      "path": "src/bootstrap/main.ts",
+      "layer": "composition",
+      "blob": "b00fdfaaead13fdf384bf41f2be153beb5b5c1f5",
+      "responsibility": "连接标准输入输出并启动 CLI",
+      "exports": [],
+      "lines": 5,
+      "complexity": 1
+    },
+    {
+      "path": "src/cli/AddToCliCommand.ts",
+      "layer": "core",
+      "blob": "bf57671c9a9717fe4724dc078dee4892c0e84297",
+      "responsibility": "校验并执行 addto 命令",
+      "exports": [
+        "AddToCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/BackCliCommand.ts",
+      "layer": "core",
+      "blob": "487163d3924d62d1e5a55c24f8b1933b7aa61e9e",
+      "responsibility": "校验并执行 back 命令",
+      "exports": [
+        "BackCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/CanvasCliCommand.ts",
+      "layer": "core",
+      "blob": "f718aaaba55d9650c5d43da63480c9102010addf",
+      "responsibility": "校验并执行 canvas 命令",
+      "exports": [
+        "CanvasCliCommand"
+      ],
+      "lines": 13,
+      "complexity": 5
+    },
+    {
+      "path": "src/cli/CliCommand.ts",
+      "layer": "core",
+      "blob": "18dbf56f40264caa1446256d37ec1c4a9d671ae2",
+      "responsibility": "定义内置命令及帮助格式",
+      "exports": [
+        "CliCommand"
+      ],
+      "lines": 20,
+      "complexity": 4
+    },
+    {
+      "path": "src/cli/CommandInterpreter.ts",
+      "layer": "core",
+      "blob": "537243904248bd64349d0d9acbbd27e6d51fdc23",
+      "responsibility": "调用分发器并统一输出错误",
+      "exports": [
+        "CommandInterpreter"
+      ],
+      "lines": 22,
+      "complexity": 5
+    },
+    {
+      "path": "src/cli/CommandRegistry.ts",
+      "layer": "core",
+      "blob": "fb5b46a8718ab7af044b57935f0d3edecd956be9",
+      "responsibility": "按名称分发命令并汇总帮助",
+      "exports": [
+        "CommandRegistry"
+      ],
+      "lines": 25,
+      "complexity": 6
+    },
+    {
+      "path": "src/cli/CommandTokenizer.ts",
+      "layer": "core",
+      "blob": "32fd5f46e82745152f7d0ca731e9b0d1e05afefc",
+      "responsibility": "解析命令参数与引号",
+      "exports": [
+        "CommandTokenizer"
+      ],
+      "lines": 48,
+      "complexity": 13
+    },
+    {
+      "path": "src/cli/CreateCliCommand.ts",
+      "layer": "core",
+      "blob": "c1e3a8d7cb6ca0a534e89fbed0704a53ec500f8b",
+      "responsibility": "校验并执行 create 命令",
+      "exports": [
+        "CreateCliCommand"
+      ],
+      "lines": 26,
+      "complexity": 6
+    },
+    {
+      "path": "src/cli/DeleteCliCommand.ts",
+      "layer": "core",
+      "blob": "bfd241c7f1b17ab95d0e0e48ecff13670cc27172",
+      "responsibility": "校验并执行 delete 命令",
+      "exports": [
+        "DeleteCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/FrontCliCommand.ts",
+      "layer": "core",
+      "blob": "3fb8378be8a3ede7ad9e00617ec2423f65a0f762",
+      "responsibility": "校验并执行 front 命令",
+      "exports": [
+        "FrontCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/GroupCliCommand.ts",
+      "layer": "core",
+      "blob": "b17f06190eaab280d72fab7405356f2a37e5e40f",
+      "responsibility": "校验并执行 group 命令",
+      "exports": [
+        "GroupCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/HelpCommand.ts",
+      "layer": "core",
+      "blob": "57b5ee6da916465adef6ee459974f6847d4968ec",
+      "responsibility": "校验并执行 help 命令",
+      "exports": [
+        "HelpCommand"
+      ],
+      "lines": 19,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/InitCliCommand.ts",
+      "layer": "core",
+      "blob": "0a81c06cbc1db96a0676f07b3272b1e8da7e942a",
+      "responsibility": "校验并执行 init 命令",
+      "exports": [
+        "InitCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/MoveCliCommand.ts",
+      "layer": "core",
+      "blob": "b5db89100901ce1e205d365b86b9a1188af99998",
+      "responsibility": "校验并执行 move 命令",
+      "exports": [
+        "MoveCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/ReadCliCommand.ts",
+      "layer": "core",
+      "blob": "74a0fbf5bd62c8690abddcde50a181e853b5ebda",
+      "responsibility": "校验并执行 read 命令",
+      "exports": [
+        "ReadCliCommand"
+      ],
+      "lines": 10,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/RedoCliCommand.ts",
+      "layer": "core",
+      "blob": "dbccb03fb5fdf2edac71bb58b50cdfd08a94f0eb",
+      "responsibility": "校验并执行 redo 命令",
+      "exports": [
+        "RedoCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/Repl.ts",
+      "layer": "core",
+      "blob": "088e617ddc1c036d0795797e6cda74ffef60bb3f",
+      "responsibility": "逐行读取输入并输出提示符和结果",
+      "exports": [
+        "Repl"
+      ],
+      "lines": 37,
+      "complexity": 5
+    },
+    {
+      "path": "src/cli/SaveCliCommand.ts",
+      "layer": "core",
+      "blob": "b29677372453ee51cea89feeb4ba83331f556c78",
+      "responsibility": "校验并执行 save 命令",
+      "exports": [
+        "SaveCliCommand"
+      ],
+      "lines": 10,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/ScaleCliCommand.ts",
+      "layer": "core",
+      "blob": "a03c318ddd4b4bff1920e40934f79588d3d813e0",
+      "responsibility": "校验并执行 scale 命令",
+      "exports": [
+        "ScaleCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/SetCliCommand.ts",
+      "layer": "core",
+      "blob": "5f13da88270eadbffaee88e7eeacd2df8d1e1630",
+      "responsibility": "校验并执行 set 命令",
+      "exports": [
+        "SetCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/ShapePresenter.ts",
+      "layer": "core",
+      "blob": "1e9f991ab42615487aa4b756023738f8a2cd53c5",
+      "responsibility": "格式化结构树和图形详情",
+      "exports": [
+        "ShapePresenter"
+      ],
+      "lines": 40,
+      "complexity": 25
+    },
+    {
+      "path": "src/cli/ShowCliCommand.ts",
+      "layer": "core",
+      "blob": "7b01131371ce5e5ed45a4b9eeb05f1e862c9eeb7",
+      "responsibility": "校验并执行 show 命令",
+      "exports": [
+        "ShowCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 4
+    },
+    {
+      "path": "src/cli/TreeCliCommand.ts",
+      "layer": "core",
+      "blob": "fb9de58db681b37256e6213b017d0f6bfb56c674",
+      "responsibility": "校验并执行 tree 命令",
+      "exports": [
+        "TreeCliCommand"
+      ],
+      "lines": 13,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/UndoCliCommand.ts",
+      "layer": "core",
+      "blob": "3f5da04744a911143e12e78b33d34cf17e8cb6c1",
+      "responsibility": "校验并执行 undo 命令",
+      "exports": [
+        "UndoCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/cli/UngroupCliCommand.ts",
+      "layer": "core",
+      "blob": "3baf1d9b1a46e58599aa7494ee0e3a66a543edf8",
+      "responsibility": "校验并执行 ungroup 命令",
+      "exports": [
+        "UngroupCliCommand"
+      ],
+      "lines": 12,
+      "complexity": 3
+    },
+    {
+      "path": "src/domain/Circle.ts",
+      "layer": "core",
+      "blob": "10f2ed1320409551e13fc3fb47f2b16c5dad6194",
+      "responsibility": "定义圆心与半径",
+      "exports": [
+        "Circle"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/domain/DocumentMemento.ts",
+      "layer": "core",
+      "blob": "ff6536317c639df067ae953e652dc02e46aec8ab",
+      "responsibility": "保存并恢复文档快照",
+      "exports": [
+        "DocumentMemento"
+      ],
+      "lines": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/domain/Ellipse.ts",
+      "layer": "core",
+      "blob": "428f1f0aa087278054a5657e47509c85f359b88d",
+      "responsibility": "定义椭圆中心和两个半径",
+      "exports": [
+        "Ellipse"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/domain/GeometricShape.ts",
+      "layer": "core",
+      "blob": "1d5b1c2dbcfe390091ac7f3929a96a8f19c66e72",
+      "responsibility": "复用叶子图形的几何操作",
+      "exports": [
+        "GeometricShape"
+      ],
+      "lines": 44,
+      "complexity": 11
+    },
+    {
+      "path": "src/domain/Geometry.ts",
+      "layer": "core",
+      "blob": "dc2ba868c77e858aae60dec3326ff27a1f4e1482",
+      "responsibility": "校验和变换几何参数",
+      "exports": [
+        "Geometry"
+      ],
+      "lines": 133,
+      "complexity": 31
+    },
+    {
+      "path": "src/domain/Group.ts",
+      "layer": "core",
+      "blob": "a323086acc32cd16d08426d492c0e7d12f3f9afe",
+      "responsibility": "对分组子树执行组合操作",
+      "exports": [
+        "Group"
+      ],
+      "lines": 50,
+      "complexity": 12
+    },
+    {
+      "path": "src/domain/HierarchyEditor.ts",
+      "layer": "core",
+      "blob": "6fbe5be8fe5258ea1f57d5a7eb012445bf41d723",
+      "responsibility": "调整分组、父子归属和绘制次序",
+      "exports": [
+        "HierarchyEditor"
+      ],
+      "lines": 93,
+      "complexity": 35
+    },
+    {
+      "path": "src/domain/Line.ts",
+      "layer": "core",
+      "blob": "3a46dd046aff78e8c8d09a42b7ced49f5df927ef",
+      "responsibility": "定义线段两端坐标",
+      "exports": [
+        "Line"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/domain/Rect.ts",
+      "layer": "core",
+      "blob": "a20d7e25eaf21dce0cf51aa27226305f25ebf344",
+      "responsibility": "定义矩形位置与尺寸",
+      "exports": [
+        "Rect"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/domain/Shape.ts",
+      "layer": "core",
+      "blob": "d75f61595d4a6d4a9cd1a2358a45931e865bb49e",
+      "responsibility": "封装图形身份与公共属性",
+      "exports": [
+        "Shape"
+      ],
+      "lines": 83,
+      "complexity": 22
+    },
+    {
+      "path": "src/domain/ShapeDefinition.ts",
+      "layer": "core",
+      "blob": "c52ec4e8b0233ecbeb3f6f3e23194e7939fb69ba",
+      "responsibility": "将命令参数映射到图形属性",
+      "exports": [
+        "ShapeDefinition"
+      ],
+      "lines": 27,
+      "complexity": 10
+    },
+    {
+      "path": "src/domain/ShapeFactory.ts",
+      "layer": "core",
+      "blob": "b369d9ed9c49d532aa2ccca0ffc3c5a7b26d3b41",
+      "responsibility": "按类型构造图形",
+      "exports": [
+        "ShapeFactory"
+      ],
+      "lines": 47,
+      "complexity": 12
+    },
+    {
+      "path": "src/domain/SvgDocument.ts",
+      "layer": "core",
+      "blob": "f80322e257c2b0c5402b1c0f356d3e363b936e94",
+      "responsibility": "管理画布和图形查找",
+      "exports": [
+        "SvgDocument"
+      ],
+      "lines": 103,
+      "complexity": 24
+    },
+    {
+      "path": "src/domain/Text.ts",
+      "layer": "core",
+      "blob": "86d67a0c55d8a12ce959099831432869ad709ee6",
+      "responsibility": "定义文本位置和内容",
+      "exports": [
+        "Text"
+      ],
+      "lines": 28,
+      "complexity": 6
+    },
+    {
+      "path": "src/domain/TreeNode.ts",
+      "layer": "core",
+      "blob": "8a8a4cf4e89af7158bfd26c22ec6e998412ad80f",
+      "responsibility": "维护父子关系并约束子树标识",
+      "exports": [
+        "TreeNode"
+      ],
+      "lines": 92,
+      "complexity": 25
+    },
+    {
+      "path": "src/infrastructure/SvgCodec.ts",
+      "layer": "core",
+      "blob": "b5c16b7601508c71d0dc5a6841f8fc5bcf76dd6a",
+      "responsibility": "在 XML 与领域树之间转换",
+      "exports": [
+        "SvgCodec"
+      ],
+      "lines": 154,
+      "complexity": 79
+    },
+    {
+      "path": "src/infrastructure/SvgFileStorage.ts",
+      "layer": "core",
+      "blob": "96e378e226008202c598517a5b12a65bc0b47334",
+      "responsibility": "将 SVG 存档读写映射到文件系统",
+      "exports": [
+        "SvgFileStorage"
+      ],
+      "lines": 43,
+      "complexity": 12
+    },
+    {
+      "path": "src/infrastructure/SvgPresentation.ts",
+      "layer": "core",
+      "blob": "1423d653e271e243967941a409344e3ffd54edfb",
+      "responsibility": "处理样式继承与缩放",
+      "exports": [
+        "SvgPresentation"
+      ],
+      "lines": 42,
+      "complexity": 19
+    },
+    {
+      "path": "src/infrastructure/SvgTransform.ts",
+      "layer": "core",
+      "blob": "d04d46f8b49f92210833c7d35c77baa846df542d",
+      "responsibility": "解析并应用坐标变换",
+      "exports": [
+        "SvgTransform"
+      ],
+      "lines": 53,
+      "complexity": 20
+    }
+  ],
+  "after": [
+    {
+      "path": "src/api/AttributeHandler.ts",
+      "layer": "core",
+      "blob": "c9ccbe32727124ec5ccf4a71e201d1c4e60f8de6",
+      "responsibility": "定义属性匹配和应用契约",
+      "exports": [
+        "ShapeIdentity",
+        "AttributeChange",
+        "AttributeHandler"
+      ],
+      "lines": 19,
+      "complexity": 0
+    },
+    {
+      "path": "src/api/Command.ts",
+      "layer": "core",
+      "blob": "50b4ae57d68e00fb8825696b27cc51dd6508aabb",
+      "responsibility": "定义 CLI 命令和帮助目录契约",
+      "exports": [
+        "Command",
+        "CommandCatalog"
+      ],
+      "lines": 12,
+      "complexity": 0
+    },
+    {
+      "path": "src/api/Editor.ts",
+      "layer": "core",
+      "blob": "843a6c300c0edc90203d7eb05dd1ae4faccb8e85",
+      "responsibility": "定义内置编辑命令与只读显示接口",
+      "exports": [
+        "Editor",
+        "Presentation"
+      ],
+      "lines": 31,
+      "complexity": 0
+    },
+    {
+      "path": "src/api/Plugin.ts",
+      "layer": "core",
+      "blob": "3ff83a439de01ff0613b149c4d8ad490c58401ae",
+      "responsibility": "定义激活上下文、选项和清单",
+      "exports": [
+        "PluginContext",
+        "Options",
+        "Plugin",
+        "Contributions",
+        "Manifest"
+      ],
+      "lines": 30,
+      "complexity": 0
+    },
+    {
+      "path": "src/api/ShapeProvider.ts",
+      "layer": "core",
+      "blob": "868ef243dd0ef2df108a93d0ce2047dfb7c7a092",
+      "responsibility": "定义图形创建与读回契约",
+      "exports": [
+        "ShapeAttributes",
+        "ShapeBuilder",
+        "ShapeProvider"
+      ],
+      "lines": 19,
+      "complexity": 0
+    },
+    {
+      "path": "src/api/TreeDecorator.ts",
+      "layer": "core",
+      "blob": "dfb1664bc846530593ef71c19b62c4c39936cba7",
+      "responsibility": "定义树行标签和文档保存点契约",
+      "exports": [
+        "TreeLabel",
+        "TreeDecorator"
+      ],
+      "lines": 14,
+      "complexity": 0
+    },
+    {
+      "path": "src/application/EditorSession.ts",
+      "layer": "core",
+      "blob": "3b58a873b83a9f53289505e694df5ea4c08706fc",
+      "responsibility": "管理活动文档和编辑会话",
+      "exports": [
+        "EditorSession"
+      ],
+      "lines": 217,
+      "complexity": 48
+    },
+    {
+      "path": "src/application/HistoryManager.ts",
+      "layer": "core",
+      "blob": "cb4da6710c375ec8714aa771e739bcccd16d8826",
+      "responsibility": "维护撤销、重做和文档屏障",
+      "exports": [
+        "HistoryManager"
+      ],
+      "lines": 46,
+      "complexity": 8
+    },
+    {
+      "path": "src/application/ShapeView.ts",
+      "layer": "core",
+      "blob": "abd4a51c1eb0b70e0f0ae1a10d7a0d9f82709420",
+      "responsibility": "定义只读图形投影",
+      "exports": [
+        "ShapeView"
+      ],
+      "lines": 14,
+      "complexity": 0
+    },
+    {
+      "path": "src/application/commands/AddToCommand.ts",
+      "layer": "core",
+      "blob": "bd2750b3d68dee04a3bf532c3b5ae03aaae78d7a",
+      "responsibility": "实现可撤销的 addto 操作",
+      "exports": [
+        "AddToCommand"
+      ],
+      "lines": 16,
+      "complexity": 3
+    },
+    {
+      "path": "src/application/commands/BackCommand.ts",
+      "layer": "core",
+      "blob": "828b0a9ce7509701827fd70c92d4a3bd643d782d",
+      "responsibility": "实现可撤销的 back 操作",
+      "exports": [
+        "BackCommand"
+      ],
+      "lines": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/CreateCommand.ts",
+      "layer": "core",
+      "blob": "685f5f5e30b9114774fa69848b31e78e575e11f3",
+      "responsibility": "实现可撤销的 create 操作",
+      "exports": [
+        "CreateCommand"
+      ],
+      "lines": 28,
+      "complexity": 3
+    },
+    {
+      "path": "src/application/commands/DeleteCommand.ts",
+      "layer": "core",
+      "blob": "de5f33451552a90e925c0609a34e92bcaa198b03",
+      "responsibility": "实现可撤销的 delete 操作",
+      "exports": [
+        "DeleteCommand"
+      ],
+      "lines": 16,
+      "complexity": 4
+    },
+    {
+      "path": "src/application/commands/EditCommand.ts",
+      "layer": "core",
+      "blob": "f52e02658224dce6848586f0b09561a77ccfc719",
+      "responsibility": "管理编辑前后快照及失败回滚",
+      "exports": [
+        "EditCommand"
+      ],
+      "lines": 60,
+      "complexity": 15
+    },
+    {
+      "path": "src/application/commands/FrontCommand.ts",
+      "layer": "core",
+      "blob": "c516ea8ebf7ef8f6e2a5d15781b875b67ccc33d1",
+      "responsibility": "实现可撤销的 front 操作",
+      "exports": [
+        "FrontCommand"
+      ],
+      "lines": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/GroupCommand.ts",
+      "layer": "core",
+      "blob": "35cc359ce28a0ff727a8e495da783cc7ee755690",
+      "responsibility": "实现可撤销的 group 操作",
+      "exports": [
+        "GroupCommand"
+      ],
+      "lines": 20,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/MoveCommand.ts",
+      "layer": "core",
+      "blob": "ff778b32d282f0221e5b74098e98f35d399b329b",
+      "responsibility": "实现可撤销的 move 操作",
+      "exports": [
+        "MoveCommand"
+      ],
+      "lines": 21,
+      "complexity": 4
+    },
+    {
+      "path": "src/application/commands/ScaleCommand.ts",
+      "layer": "core",
+      "blob": "5b8a2d0eaa8b838643d3212e725198af58fcd60b",
+      "responsibility": "实现可撤销的 scale 操作",
+      "exports": [
+        "ScaleCommand"
+      ],
+      "lines": 16,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/commands/SetCommand.ts",
+      "layer": "core",
+      "blob": "10f6b2ee030bce2954ce82888ed123ac1a8163d6",
+      "responsibility": "实现可撤销的 set 操作",
+      "exports": [
+        "SetCommand"
+      ],
+      "lines": 22,
+      "complexity": 5
+    },
+    {
+      "path": "src/application/commands/UndoableCommand.ts",
+      "layer": "core",
+      "blob": "bec660ec98491cca6fc69a2b2fb495922ab7107c",
+      "responsibility": "定义可撤销的编辑操作",
+      "exports": [
+        "UndoableCommand"
+      ],
+      "lines": 8,
+      "complexity": 0
+    },
+    {
+      "path": "src/application/commands/UngroupCommand.ts",
+      "layer": "core",
+      "blob": "53bc938d1de3af0a9413345e35a1edc1308b8ca2",
+      "responsibility": "实现可撤销的 ungroup 操作",
+      "exports": [
+        "UngroupCommand"
+      ],
+      "lines": 15,
+      "complexity": 2
+    },
+    {
+      "path": "src/application/ports/SvgStorage.ts",
+      "layer": "core",
+      "blob": "bccaedece46b8af92850f57aad3cb377f12e4f54",
+      "responsibility": "定义 SVG 存档读写接口",
+      "exports": [
+        "SvgReadResult",
+        "SvgStorage"
+      ],
+      "lines": 12,
+      "complexity": 0
+    },
+    {
+      "path": "src/bootstrap/CliApplication.ts",
+      "layer": "composition",
+      "blob": "8481085736b807b13e62fac487bc8f769beb3dbb",
+      "responsibility": "组装会话、存储和命令分发",
+      "exports": [
+        "CliApplication"
+      ],
+      "lines": 51,
+      "complexity": 15
+    },
+    {
+      "path": "src/bootstrap/main.ts",
+      "layer": "composition",
+      "blob": "b0ef0bf149dd4c58d2c0ed42851acfbe38106ca7",
+      "responsibility": "连接标准输入输出并启动 CLI",
+      "exports": [],
+      "lines": 5,
+      "complexity": 2
+    },
+    {
+      "path": "src/builtins/commands/AddToCliCommand.ts",
+      "layer": "plugins",
+      "blob": "de314e0b4879764c25de9d0e8498169c130cdc06",
+      "responsibility": "校验并执行 addto 命令",
+      "exports": [
+        "AddToCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/BackCliCommand.ts",
+      "layer": "plugins",
+      "blob": "e2628fa11f81ca5ef00ec63d0a3d00d2654c537b",
+      "responsibility": "校验并执行 back 命令",
+      "exports": [
+        "BackCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/BuiltinCommands.ts",
+      "layer": "plugins",
+      "blob": "fb9eb20fb77b18ddfaad0a09084aae9a28d99577",
+      "responsibility": "提供内置命令集合",
+      "exports": [
+        "BuiltinCommands"
+      ],
+      "lines": 59,
+      "complexity": 6
+    },
+    {
+      "path": "src/builtins/commands/CanvasCliCommand.ts",
+      "layer": "plugins",
+      "blob": "bc5478cf924f400b108ad91dd4349c1cdec7ab11",
+      "responsibility": "校验并执行 canvas 命令",
+      "exports": [
+        "CanvasCliCommand"
+      ],
+      "lines": 15,
+      "complexity": 5
+    },
+    {
+      "path": "src/builtins/commands/CliCommand.ts",
+      "layer": "plugins",
+      "blob": "d9da4a0e4c0ed5edac70b48db4e2219f090d957c",
+      "responsibility": "定义内置命令及帮助格式",
+      "exports": [
+        "CliCommand"
+      ],
+      "lines": 22,
+      "complexity": 4
+    },
+    {
+      "path": "src/builtins/commands/CreateCliCommand.ts",
+      "layer": "plugins",
+      "blob": "898159070ee3c7daa0acdae2c35827a2683d11c3",
+      "responsibility": "校验并执行 create 命令",
+      "exports": [
+        "CreateCliCommand"
+      ],
+      "lines": 32,
+      "complexity": 7
+    },
+    {
+      "path": "src/builtins/commands/DeleteCliCommand.ts",
+      "layer": "plugins",
+      "blob": "9b31ab7b290fc8e19b88c3c25130d586d9743522",
+      "responsibility": "校验并执行 delete 命令",
+      "exports": [
+        "DeleteCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/FrontCliCommand.ts",
+      "layer": "plugins",
+      "blob": "bed2b73ba3224c94a8469e0cdd80ca0a8f5055e9",
+      "responsibility": "校验并执行 front 命令",
+      "exports": [
+        "FrontCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/GroupCliCommand.ts",
+      "layer": "plugins",
+      "blob": "9b503e470c7faa64417588e83bf53d3b0b7aee2d",
+      "responsibility": "校验并执行 group 命令",
+      "exports": [
+        "GroupCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/HelpCommand.ts",
+      "layer": "plugins",
+      "blob": "46f80897837987ad938733c23486cd0a37cd061f",
+      "responsibility": "校验并执行 help 命令",
+      "exports": [
+        "HelpCommand"
+      ],
+      "lines": 24,
+      "complexity": 4
+    },
+    {
+      "path": "src/builtins/commands/InitCliCommand.ts",
+      "layer": "plugins",
+      "blob": "8734b39864056851c92ed2ea9cbd424daab4ac20",
+      "responsibility": "校验并执行 init 命令",
+      "exports": [
+        "InitCliCommand"
+      ],
+      "lines": 16,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/MoveCliCommand.ts",
+      "layer": "plugins",
+      "blob": "247e587f75c3d696ce913b4d4534972a6f5104dc",
+      "responsibility": "校验并执行 move 命令",
+      "exports": [
+        "MoveCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/ReadCliCommand.ts",
+      "layer": "plugins",
+      "blob": "202c65f6d114ed8e19455737715df0e5e1045d64",
+      "responsibility": "校验并执行 read 命令",
+      "exports": [
+        "ReadCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/RedoCliCommand.ts",
+      "layer": "plugins",
+      "blob": "4badb28e010df6b26d3b2d323fcdcad567ce7e04",
+      "responsibility": "校验并执行 redo 命令",
+      "exports": [
+        "RedoCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/SaveCliCommand.ts",
+      "layer": "plugins",
+      "blob": "67ffc4c8ac563dab13ed15de9d88e5e214b11508",
+      "responsibility": "校验并执行 save 命令",
+      "exports": [
+        "SaveCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/ScaleCliCommand.ts",
+      "layer": "plugins",
+      "blob": "81177e811701ddce98b473b23768c9efc672e7d5",
+      "responsibility": "校验并执行 scale 命令",
+      "exports": [
+        "ScaleCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/SetCliCommand.ts",
+      "layer": "plugins",
+      "blob": "7b20278e2cbcc000cb849b5ad966901b761d030d",
+      "responsibility": "校验并执行 set 命令",
+      "exports": [
+        "SetCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/ShowCliCommand.ts",
+      "layer": "plugins",
+      "blob": "2e99546ead8eeaf48924096eeadcf656d4e330d6",
+      "responsibility": "校验并执行 show 命令",
+      "exports": [
+        "ShowCliCommand"
+      ],
+      "lines": 15,
+      "complexity": 4
+    },
+    {
+      "path": "src/builtins/commands/TreeCliCommand.ts",
+      "layer": "plugins",
+      "blob": "d42d5823b03762f69e10e6a08a71804bdfa28229",
+      "responsibility": "校验并执行 tree 命令",
+      "exports": [
+        "TreeCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/UndoCliCommand.ts",
+      "layer": "plugins",
+      "blob": "5fd4f68718f342f16689b6847cb8d276a3738e20",
+      "responsibility": "校验并执行 undo 命令",
+      "exports": [
+        "UndoCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/commands/UngroupCliCommand.ts",
+      "layer": "plugins",
+      "blob": "f4f3c07b560b8dab5ab9c2e127a8abe41c91a75e",
+      "responsibility": "校验并执行 ungroup 命令",
+      "exports": [
+        "UngroupCliCommand"
+      ],
+      "lines": 14,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/shapes/BuiltinShapes.ts",
+      "layer": "plugins",
+      "blob": "6c7fbfb504189077a035c2f7d884a8b2ff09019b",
+      "responsibility": "提供默认图形集合",
+      "exports": [
+        "BuiltinShapes"
+      ],
+      "lines": 21,
+      "complexity": 7
+    },
+    {
+      "path": "src/builtins/shapes/Circle.ts",
+      "layer": "plugins",
+      "blob": "48a1a574db2d1f1ff106003be772060086acf098",
+      "responsibility": "定义圆心与半径",
+      "exports": [
+        "Circle"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/shapes/Ellipse.ts",
+      "layer": "plugins",
+      "blob": "f008f0ca01fe8f14aa58ae9d4463aa17301b51d0",
+      "responsibility": "定义椭圆中心和两个半径",
+      "exports": [
+        "Ellipse"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/shapes/Line.ts",
+      "layer": "plugins",
+      "blob": "91f3b66fc04da65a3cfb190459d026d81ddad910",
+      "responsibility": "定义线段两端坐标",
+      "exports": [
+        "Line"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/shapes/Rect.ts",
+      "layer": "plugins",
+      "blob": "020e9a0492da7fbd903f232b81db5cdaf6552e11",
+      "responsibility": "定义矩形位置与尺寸",
+      "exports": [
+        "Rect"
+      ],
+      "lines": 18,
+      "complexity": 3
+    },
+    {
+      "path": "src/builtins/shapes/ShapeDefinition.ts",
+      "layer": "plugins",
+      "blob": "9bb12cdb143ffab69257a56c018428308461b978",
+      "responsibility": "将命令参数映射到图形属性",
+      "exports": [
+        "ShapeDefinition"
+      ],
+      "lines": 31,
+      "complexity": 11
+    },
+    {
+      "path": "src/builtins/shapes/Text.ts",
+      "layer": "plugins",
+      "blob": "0704f52fa2b2565c13cdf22c0af038ee90e0c631",
+      "responsibility": "定义文本位置和内容",
+      "exports": [
+        "Text"
+      ],
+      "lines": 28,
+      "complexity": 6
+    },
+    {
+      "path": "src/cli/CommandInterpreter.ts",
+      "layer": "core",
+      "blob": "537243904248bd64349d0d9acbbd27e6d51fdc23",
+      "responsibility": "调用分发器并统一输出错误",
+      "exports": [
+        "CommandInterpreter"
+      ],
+      "lines": 22,
+      "complexity": 5
+    },
+    {
+      "path": "src/cli/CommandRegistry.ts",
+      "layer": "core",
+      "blob": "16b84919c3a860f3f74b09bd6d1759301a10161a",
+      "responsibility": "按名称分发命令并汇总帮助",
+      "exports": [
+        "CommandRegistry"
+      ],
+      "lines": 34,
+      "complexity": 11
+    },
+    {
+      "path": "src/cli/CommandTokenizer.ts",
+      "layer": "core",
+      "blob": "32fd5f46e82745152f7d0ca731e9b0d1e05afefc",
+      "responsibility": "解析命令参数与引号",
+      "exports": [
+        "CommandTokenizer"
+      ],
+      "lines": 48,
+      "complexity": 13
+    },
+    {
+      "path": "src/cli/Repl.ts",
+      "layer": "core",
+      "blob": "088e617ddc1c036d0795797e6cda74ffef60bb3f",
+      "responsibility": "逐行读取输入并输出提示符和结果",
+      "exports": [
+        "Repl"
+      ],
+      "lines": 37,
+      "complexity": 5
+    },
+    {
+      "path": "src/cli/ShapePresenter.ts",
+      "layer": "core",
+      "blob": "f54dee0bfb3b77db47880ed9b1a8a0f5d1b4ca10",
+      "responsibility": "格式化结构树和图形详情",
+      "exports": [
+        "ShapePresenter"
+      ],
+      "lines": 63,
+      "complexity": 40
+    },
+    {
+      "path": "src/core/DuplicateRegistration.ts",
+      "layer": "core",
+      "blob": "95b215aa4b74c08c76e263365353d1adaab3adcb",
+      "responsibility": "标识注册名冲突",
+      "exports": [
+        "DuplicateRegistration"
+      ],
+      "lines": 5,
+      "complexity": 1
+    },
+    {
+      "path": "src/core/PluginRegistry.ts",
+      "layer": "core",
+      "blob": "9435c19f41cd6712e03342c9b437600e4515c322",
+      "responsibility": "校验清单并原子发布注册结果",
+      "exports": [
+        "PluginRegistry"
+      ],
+      "lines": 53,
+      "complexity": 17
+    },
+    {
+      "path": "src/core/Registration.ts",
+      "layer": "core",
+      "blob": "6cb30650e218eab2a2f59533e3716c18f993c034",
+      "responsibility": "暂存当前插件的注册项并检查冲突",
+      "exports": [
+        "Extensions",
+        "Registration"
+      ],
+      "lines": 79,
+      "complexity": 42
+    },
+    {
+      "path": "src/domain/DocumentMemento.ts",
+      "layer": "core",
+      "blob": "ff6536317c639df067ae953e652dc02e46aec8ab",
+      "responsibility": "保存并恢复文档快照",
+      "exports": [
+        "DocumentMemento"
+      ],
+      "lines": 14,
+      "complexity": 2
+    },
+    {
+      "path": "src/domain/GeometricShape.ts",
+      "layer": "core",
+      "blob": "1d5b1c2dbcfe390091ac7f3929a96a8f19c66e72",
+      "responsibility": "复用叶子图形的几何操作",
+      "exports": [
+        "GeometricShape"
+      ],
+      "lines": 44,
+      "complexity": 11
+    },
+    {
+      "path": "src/domain/Geometry.ts",
+      "layer": "core",
+      "blob": "dc2ba868c77e858aae60dec3326ff27a1f4e1482",
+      "responsibility": "校验和变换几何参数",
+      "exports": [
+        "Geometry"
+      ],
+      "lines": 133,
+      "complexity": 31
+    },
+    {
+      "path": "src/domain/Group.ts",
+      "layer": "core",
+      "blob": "b15f84c585dbd1bdbb89219b431b840d6c538644",
+      "responsibility": "对分组子树执行组合操作",
+      "exports": [
+        "Group"
+      ],
+      "lines": 52,
+      "complexity": 13
+    },
+    {
+      "path": "src/domain/HierarchyEditor.ts",
+      "layer": "core",
+      "blob": "b7f6c82989c6f129770ad6257f5785d48d71e1fc",
+      "responsibility": "调整分组、父子归属和绘制次序",
+      "exports": [
+        "HierarchyEditor"
+      ],
+      "lines": 95,
+      "complexity": 35
+    },
+    {
+      "path": "src/domain/Shape.ts",
+      "layer": "core",
+      "blob": "091f6a745255da6a646bb35c60ab728ab2268516",
+      "responsibility": "封装图形身份与公共属性",
+      "exports": [
+        "Shape"
+      ],
+      "lines": 91,
+      "complexity": 25
+    },
+    {
+      "path": "src/domain/ShapeFactory.ts",
+      "layer": "core",
+      "blob": "7737c7468d19390869917655c5fa0054ce757331",
+      "responsibility": "按类型构造图形",
+      "exports": [
+        "ShapeFactory"
+      ],
+      "lines": 77,
+      "complexity": 32
+    },
+    {
+      "path": "src/domain/SvgDocument.ts",
+      "layer": "core",
+      "blob": "f80322e257c2b0c5402b1c0f356d3e363b936e94",
+      "responsibility": "管理画布和图形查找",
+      "exports": [
+        "SvgDocument"
+      ],
+      "lines": 103,
+      "complexity": 24
+    },
+    {
+      "path": "src/domain/TreeNode.ts",
+      "layer": "core",
+      "blob": "689e9e1d957f79b6cdf1bfe1653581587840b903",
+      "responsibility": "维护父子关系并约束子树标识",
+      "exports": [
+        "TreeNode"
+      ],
+      "lines": 96,
+      "complexity": 26
+    },
+    {
+      "path": "src/host/compose.ts",
+      "layer": "composition",
+      "blob": "ecd3f5e7db1624d6bd4f398866cc048db1cb207a",
+      "responsibility": "按代码声明的顺序装入插件",
+      "exports": [
+        "compose"
+      ],
+      "lines": 4,
+      "complexity": 1
+    },
+    {
+      "path": "src/host/loader/PluginConfig.ts",
+      "layer": "composition",
+      "blob": "46e3915f1d4ac4d76e811ff11cb5a4cf1d252a4c",
+      "responsibility": "解析并校验插件配置",
+      "exports": [
+        "Specification",
+        "PluginConfig"
+      ],
+      "lines": 29,
+      "complexity": 19
+    },
+    {
+      "path": "src/host/loader/PluginLoader.ts",
+      "layer": "composition",
+      "blob": "664a2e8b6d99690b489fca1fceca7cf8ca151743",
+      "responsibility": "发现插件并处理加载失败",
+      "exports": [
+        "PluginLoader"
+      ],
+      "lines": 62,
+      "complexity": 21
+    },
+    {
+      "path": "src/host/loader/PluginResolver.ts",
+      "layer": "composition",
+      "blob": "879c363332de5bb11c511ffa620c0cccd88dddf0",
+      "responsibility": "解析模块路径和包清单",
+      "exports": [
+        "PluginResolver"
+      ],
+      "lines": 48,
+      "complexity": 22
+    },
+    {
+      "path": "src/infrastructure/SvgCodec.ts",
+      "layer": "core",
+      "blob": "d6f080a7c963b49dcc977ec85416cff18cf71c6b",
+      "responsibility": "在 XML 与领域树之间转换",
+      "exports": [
+        "SvgCodec"
+      ],
+      "lines": 156,
+      "complexity": 80
+    },
+    {
+      "path": "src/infrastructure/SvgFileStorage.ts",
+      "layer": "core",
+      "blob": "9c41b1c5f147c30bb47bdc91ca02f9ceb98a896f",
+      "responsibility": "将 SVG 存档读写映射到文件系统",
+      "exports": [
+        "SvgFileStorage"
+      ],
+      "lines": 43,
+      "complexity": 12
+    },
+    {
+      "path": "src/infrastructure/SvgPresentation.ts",
+      "layer": "core",
+      "blob": "1423d653e271e243967941a409344e3ffd54edfb",
+      "responsibility": "处理样式继承与缩放",
+      "exports": [
+        "SvgPresentation"
+      ],
+      "lines": 42,
+      "complexity": 19
+    },
+    {
+      "path": "src/infrastructure/SvgTransform.ts",
+      "layer": "core",
+      "blob": "d04d46f8b49f92210833c7d35c77baa846df542d",
+      "responsibility": "解析并应用坐标变换",
+      "exports": [
+        "SvgTransform"
+      ],
+      "lines": 53,
+      "complexity": 20
+    }
+  ]
+}

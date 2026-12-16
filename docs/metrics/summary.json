@@ -1,0 +1,68 @@
+{
+  "before": {
+    "core": {
+      "files": 60,
+      "lines": 2016,
+      "complexity": 545
+    },
+    "composition": {
+      "files": 2,
+      "lines": 71,
+      "complexity": 2
+    },
+    "plugins": {
+      "files": 0,
+      "lines": 0,
+      "complexity": 0
+    },
+    "total": {
+      "files": 62,
+      "lines": 2087,
+      "complexity": 547
+    }
+  },
+  "after": {
+    "core": {
+      "files": 43,
+      "lines": 2004,
+      "complexity": 564
+    },
+    "composition": {
+      "files": 6,
+      "lines": 199,
+      "complexity": 80
+    },
+    "plugins": {
+      "files": 28,
+      "lines": 531,
+      "complexity": 111
+    },
+    "total": {
+      "files": 77,
+      "lines": 2734,
+      "complexity": 755
+    }
+  },
+  "delta": {
+    "core": {
+      "files": -17,
+      "lines": -12,
+      "complexity": 19
+    },
+    "composition": {
+      "files": 4,
+      "lines": 128,
+      "complexity": 78
+    },
+    "plugins": {
+      "files": 28,
+      "lines": 531,
+      "complexity": 111
+    },
+    "total": {
+      "files": 15,
+      "lines": 647,
+      "complexity": 208
+    }
+  }
+}

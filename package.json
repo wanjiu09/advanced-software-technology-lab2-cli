@@ -12,7 +12,10 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "precli": "npm run build --silent",
     "cli": "node dist/bootstrap/main.js",
-    "test": "npm run build --silent && tsc -p tsconfig.test.json && node scripts/manifests.mjs .test-dist && node --test .test-dist/tests/*.test.js"
+    "test": "npm run build --silent && tsc -p tsconfig.test.json && node scripts/manifests.mjs .test-dist && node --test .test-dist/tests/*.test.js",
+    "verify:base": "node scripts/final-baseline.mjs",
+    "verify:deps": "node scripts/boundaries.mjs",
+    "metrics": "node scripts/metrics.mjs"
   },
   "devDependencies": {
     "@types/node": "20.19.43",
