@@ -1,0 +1,3 @@
+doc/transcript/*.expected.stdout -text -whitespace
+doc/transcript/*.expected.svg -text
+doc/transcript/*.txt text eol=lf

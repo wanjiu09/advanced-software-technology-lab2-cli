@@ -1,0 +1,7 @@
+svg-editor 0.1 — type 'help' for commands
+svg> canvas 800x600 created
+svg> error: unknown shape type: box (is the plugin loaded?)
+svg> error: unknown command: stats
+svg> error: unknown command: dir
+svg> svg (800x600)
+svg> 
