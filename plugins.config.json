@@ -8,6 +8,9 @@
     },
     {
       "module": "./dist/plugins/shape-box"
+    },
+    {
+      "module": "./dist/plugins/tree-star"
     }
   ]
 }
